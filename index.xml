@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index version="1" name="sivabenepoivediamo">
+  <category name="Audio">
+    <reapack name="ADT Double Tracker.jsfx" type="effect" desc="ADT Double Tracker">
+      <version name="1.1" author="sivabenepoivediamo" time="2026-11-09T01:58:05Z">
+        <changelog><![CDATA[new; ADT Double Tracker]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/80307123c240e6c26a0b08893cbe59395220b5d5/ADT%20Double%20Tracker.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+  <category name="MIDI">
+    <reapack name="Block Chords.jsfx" type="effect" desc="Block Chords">
+      <version name="1.1" author="sivabenepoivediamo" time="2026-10-18T21:54:47Z">
+        <changelog><![CDATA[rename]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/f6a00ec1b22aedef7f2517ac79782f4013edf14d/Block%20Chords.jsfx</source>
+      </version>
+    </reapack>
+    <reapack name="Harmony.jsfx" type="effect" desc="Harmony (scale/chord MIDI processor)">
+      <version name="1.13" author="sivabenepoivediamo" time="2026-11-22T08:05:58Z">
+        <changelog><![CDATA[feat: chord names]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/a90b949ef3a2e059119344cd9713773056d0cfd7/Harmony.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+  <category name="Pedals">
+    <reapack name="Boss CE-1 Chorus Ensemble.jsfx" type="effect" desc="Boss CE-1 Chorus Ensemble">
+      <version name="1.2" author="sivabenepoivediamo" time="2026-10-22T08:33:22Z">
+        <changelog><![CDATA[feat: LFO shape slider]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/5b50334d9f894bf1f990c7ca32750416f6bf8eb1/Boss%20CE-1%20Chorus%20Ensemble.jsfx</source>
+      </version>
+    </reapack>
+    <reapack name="Dallas Arbiter Rangemaster Treble Booster.jsfx" type="effect" desc="Dallas Arbiter Rangemaster Treble Booster">
+      <version name="1.1" author="sivabenepoivediamo" time="2026-10-21T00:20:05Z">
+        <changelog><![CDATA[new jsfx]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/306c4889a7e6e7ec437c9cb0d8b5fcdcf8b6b649/Dallas%20Arbiter%20Rangemaster%20Treble%20Booster.jsfx</source>
+      </version>
+    </reapack>
+    <reapack name="Maestro FZ-1 Fuzz Tone.jsfx" type="effect" desc="Maestro FZ-1 Fuzz-Tone">
+      <version name="1.2" author="sivabenepoivediamo" time="2026-10-19T14:18:31Z">
+        <changelog><![CDATA[fix: renamed slider]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/3f3185352f343833d4143397ef36de90d6dae349/Maestro%20FZ-1%20Fuzz%20Tone.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+  <metadata>
+    <description><![CDATA[{\rtf1\ansi
+A collection of JSFX experiments for REAPER: MIDI chord and scale tools, and guitar pedal emulations.\par
+}]]></description>
+    <link rel="website" href="https://sivabenepoivediamo.github.io/reaper-jsfx/">Website</link>
+    <link rel="website" href="https://github.com/sivabenepoivediamo/reaper-jsfx">GitHub</link>
+  </metadata>
+</index>
