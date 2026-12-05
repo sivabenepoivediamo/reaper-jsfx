@@ -66,20 +66,32 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:22px;font:40
 
 <section id="install" class="p">
 <h2>Install</h2>
+<h3>With ReaPack (recommended)</h3>
+<p>ReaPack installs the effects for you and keeps them up to date.</p>
+<ol>
+<li>Install <a href="https://reapack.com">ReaPack</a> if you do not have it yet, then restart REAPER.</li>
+<li>Open <b>Extensions &gt; ReaPack &gt; Import repositories...</b> and paste this URL:<br><code id="rpurl">https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/main/index.xml</code> <button class="ctrl" id="rpcopy" type="button">Copy</button></li>
+<li>Open <b>Extensions &gt; ReaPack &gt; Browse packages...</b> and search for the effect you want.</li>
+<li>Right-click it, choose <b>Install</b>, then click <b>Apply</b>.</li>
+<li>In the FX browser press <kbd>F5</kbd> to refresh, or restart REAPER.</li>
+</ol>
+<p>The effects go in <code>Effects/sivabenepoivediamo/</code>, in a <code>MIDI</code>, <code>Pedals</code> or <code>Audio</code> subfolder. To update, use <b>Extensions &gt; ReaPack &gt; Synchronize packages</b>. ReaPack also does this at startup, and every change to an effect is published as a new version.</p>
+<h3>Manual</h3>
 <ol>
 <li>Get the <code>.jsfx</code> files you want from the Download tab or from each effect's tab.</li>
 <li>In REAPER, open <b>Options &gt; Show REAPER resource path in explorer/finder</b>.</li>
 <li>Copy the files into the <code>Effects</code> folder (or a subfolder of it).</li>
 <li>In the FX browser press <kbd>F5</kbd> to refresh, or restart REAPER.</li>
-<li>Add the effect to a track. MIDI effects go on a track before the instrument and are meant to work with realtime polyphonic MIDI input. Audio effects go on a track with some audio content.</li>
 </ol>
+<h3>Using the effects</h3>
+<p>Add the effect to a track. MIDI effects go on a track before the instrument and are meant to work with realtime polyphonic MIDI input. Audio effects go on a track with some audio content.</p>
 <p class="note">REAPER stores slider values with the project and with FX presets. If you change defaults in a file and an old instance still shows the old values, add a fresh instance. Reordering sliders changes how saved presets and automation map to controls.</p>
 </section>
 
 <section id="download" class="p">
 <span class="tag">Download</span>
 <h2>Download</h2>
-<p>Get every effect at once, or pick single files. After downloading, follow the Install steps.</p>
+<p>Get every effect at once, or pick single files. After downloading, follow the manual install steps, or skip the files and use ReaPack.</p>
 <a class="btn" href="https://github.com/sivabenepoivediamo/reaper-jsfx/archive/refs/heads/main.zip">Download all (ZIP)</a><a class="btn o" href="https://github.com/sivabenepoivediamo/reaper-jsfx">Open the repository</a>
 <h3>Single files</h3>
 <div class="tw"><table>
@@ -488,6 +500,7 @@ var stuck=nav.getBoundingClientRect().top<=0;history.pushState(null,'',a.getAttr
 var el=show();
 if(stuck)scrollTo({top:el.getBoundingClientRect().top+scrollY-nav.offsetHeight-12,behavior:'instant'})})});
 addEventListener('popstate',show);show();
+var c=document.getElementById('rpcopy');c.onclick=function(){var t=document.getElementById('rpurl').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){c.textContent='Copied'},function(){var r=document.createRange();r.selectNodeContents(document.getElementById('rpurl'));var g=getSelection();g.removeAllRanges();g.addRange(r)})};
 var b=document.getElementById('theme');b.onclick=function(){var l=d.dataset.theme==='light';d.dataset.theme=l?'dark':'light';b.textContent=l?'\u2600':'\u263d'};
 })();
 </script>
