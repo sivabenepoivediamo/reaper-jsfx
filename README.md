@@ -30,9 +30,7 @@ More to come.
    ```
    https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/main/index.xml
    ```
-3. Open **Extensions > ReaPack > Browse packages...** and search for the effect you want.
-4. Right-click it, choose **Install**, then click **Apply**.
-5. In the FX browser, press **F5** to refresh, or restart REAPER.
+3. In the FX browser, press **F5** to refresh, or restart REAPER.
 
 The effects are installed in `Effects/sivabenepoivediamo/`, in a `MIDI`, `Pedals` or `Audio` subfolder. To update, use **Extensions > ReaPack > Synchronize packages**. ReaPack also does this on its own at startup, and every change to an effect is published as a new version.
 
