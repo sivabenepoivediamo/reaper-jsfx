@@ -6,16 +6,60 @@ This is a personal playground, so expect things to be rough, opinionated and occ
 
 ## Effects
 
+Click an effect to jump to its documentation.
+
 | Effect | File | Type | What it does |
 | --- | --- | --- | --- |
-| Harmony | `Harmony.jsfx` | MIDI | Scale and chord engine: turns single notes into chords built from a transformable scale, with live chord names, a scale analysis card and a 3D helix visualizer that draws every held chord |
-| Block Chords | `Block Chords.jsfx` | MIDI | Turns single-note melodies into block chords |
-| ADT Double Tracker | `ADT Double Tracker.jsfx` | Audio | Artificial double tracking: a varispeed-delayed second take with separate pan, drive and level per path |
-| Boss CE-1 Chorus Ensemble | `Boss CE-1 Chorus Ensemble.jsfx` | Audio | BBD-style chorus and vibrato inspired by the Boss CE-1 Chorus Ensemble |
-| Dallas Arbiter Rangemaster Treble Booster | `Dallas Arbiter Rangemaster Treble Booster.jsfx` | Audio | Single-transistor germanium treble booster inspired by the Dallas Arbiter Rangemaster |
-| Maestro FZ-1 Fuzz-Tone | `Maestro FZ-1 Fuzz Tone.jsfx` | Audio | Three-stage germanium-style fuzz inspired by the Maestro FZ-1 |
+| [Harmony](#harmony) | `Harmony.jsfx` | MIDI | Scale and chord engine: turns single notes into chords built from a transformable scale, with live chord names, a scale analysis card and a 3D helix visualizer that draws every held chord |
+| [Block Chords](#block-chords) | `Block Chords.jsfx` | MIDI | Turns single-note melodies into block chords |
+| [ADT Double Tracker](#adt-double-tracker) | `ADT Double Tracker.jsfx` | Audio | Artificial double tracking: a varispeed-delayed second take with separate pan, drive and level per path |
+| [Boss CE-1 Chorus Ensemble](#boss-ce-1-chorus-ensemble) | `Boss CE-1 Chorus Ensemble.jsfx` | Audio | BBD-style chorus and vibrato inspired by the Boss CE-1 Chorus Ensemble |
+| [Dallas Arbiter Rangemaster Treble Booster](#dallas-arbiter-rangemaster-treble-booster) | `Dallas Arbiter Rangemaster Treble Booster.jsfx` | Audio | Single-transistor germanium treble booster inspired by the Dallas Arbiter Rangemaster |
+| [Maestro FZ-1 Fuzz-Tone](#maestro-fz-1-fuzz-tone) | `Maestro FZ-1 Fuzz Tone.jsfx` | Audio | Three-stage germanium-style fuzz inspired by the Maestro FZ-1 |
 
 More to come.
+
+## Installation
+
+### With ReaPack (recommended)
+
+[ReaPack](https://reapack.com) installs the effects for you and keeps them up to date.
+
+1. Install ReaPack if you do not have it yet (see [reapack.com](https://reapack.com)), then restart REAPER.
+2. Open **Extensions > ReaPack > Import repositories...** and paste this URL:
+   ```
+   https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/main/index.xml
+   ```
+3. Open **Extensions > ReaPack > Browse packages...** and search for the effect you want.
+4. Right-click it, choose **Install**, then click **Apply**.
+5. In the FX browser, press **F5** to refresh, or restart REAPER.
+
+The effects are installed in `Effects/sivabenepoivediamo/`, in a `MIDI`, `Pedals` or `Audio` subfolder. To update, use **Extensions > ReaPack > Synchronize packages**. ReaPack also does this on its own at startup, and every change to an effect is published as a new version.
+
+### Manual
+
+1. In REAPER, open **Options > Show REAPER resource path in explorer/finder**.
+2. Copy the `.jsfx` file into the `Effects` folder (or a subfolder of it).
+3. In the FX browser, press **F5** to refresh, or restart REAPER.
+
+### Using the effects
+
+Add the effect to a track:
+
+- **JS: Harmony (scale/chord MIDI processor)** or **JS: Block Chords (melody harmonizer)** on a MIDI track
+- **JS: ADT Double Tracker**, **JS: Boss CE-1 Chorus Ensemble**, **JS: Dallas Arbiter Rangemaster Treble Booster**, **JS: Maestro FZ-1 Fuzz-Tone** on an audio track
+
+REAPER stores slider values with the project and with FX presets. If you change the defaults in the file and an existing instance still shows the old values, add a fresh instance.
+
+## Credits
+
+- The scale library in **Harmony** (the scales and their names) comes from Francesco Balena, *The Scale Omnibus*.
+
+## Contributing
+
+These are personal experiments, but ideas and bug reports are welcome. Open an issue if something sounds wrong.
+
+---
 
 ## Harmony
 
@@ -330,6 +374,8 @@ The 39 sliders appear in this order: Scale source (5), Scale transform (7), Chor
 
 With these defaults every key plays a major triad built on itself, in the octave of the key.
 
+[Back to top](#reaper-jsfx)
+
 ## Block Chords
 
 A MIDI melody harmonizer. Every incoming note is treated as the top voice of the melody and expanded into a block chord. It is a port of the "blockchords" web tool.
@@ -373,6 +419,8 @@ The effect ships with a large built-in library:
 
 - **Scales:** major and minor modes, European, Asian, Indian (melas and ragas), pentatonic, modal, jazz, symmetric and miscellaneous.
 - **Base shapes:** triads, sixth, seventh, ninth, eleventh and thirteenth chords, altered dominants, suspended and added-tone chords, symmetric and cluster chords, polychords and hybrids, and classical chromatic harmony.
+
+[Back to top](#reaper-jsfx)
 
 ## ADT Double Tracker
 
@@ -459,6 +507,8 @@ The 21 sliders appear in this order: input and monitor (2), SRC (5), ADT (5), va
 | LFO Sync | Off |
 | LFO Shape | Sine |
 | Output Gain (dB) | 0 |
+
+[Back to top](#reaper-jsfx)
 
 ## Boss CE-1 Chorus Ensemble
 
@@ -550,6 +600,8 @@ The sliders appear in four groups in this order: main controls (Mode to Vibrato 
 | Vibrato Rate Min (Hz) | 3.2 |
 | Vibrato Rate Max (Hz) | 11.6 |
 
+[Back to top](#reaper-jsfx)
+
 ## Dallas Arbiter Rangemaster Treble Booster
 
 A stereo treble booster inspired by the Dallas Arbiter Rangemaster, the single-germanium-transistor pedal behind a lot of 1960s and 70s lead tones. The two channels are processed independently, so it works on mono or stereo tracks. There is no dry/wet mix: it is a straight boost, like the original.
@@ -609,6 +661,8 @@ The graph in the plugin window shows the small-signal frequency response (the li
 | Warmth (%) | 25 |
 | Oversampling | 4x |
 
+[Back to top](#reaper-jsfx)
+
 ## Maestro FZ-1 Fuzz-Tone
 
 A stereo fuzz pedal inspired by the Maestro FZ-1 Fuzz-Tone. The two channels are processed independently, so it works on mono or stereo tracks.
@@ -654,42 +708,4 @@ The whole fuzz path runs at 2x oversampling, with a 4th-order Butterworth low-pa
 | Sag | 25 |
 | Mix (%) | 100 |
 
-## Installation
-
-### With ReaPack (recommended)
-
-[ReaPack](https://reapack.com) installs the effects for you and keeps them up to date.
-
-1. Install ReaPack if you do not have it yet (see [reapack.com](https://reapack.com)), then restart REAPER.
-2. Open **Extensions > ReaPack > Import repositories...** and paste this URL:
-   ```
-   https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/main/index.xml
-   ```
-3. Open **Extensions > ReaPack > Browse packages...** and search for the effect you want.
-4. Right-click it, choose **Install**, then click **Apply**.
-5. In the FX browser, press **F5** to refresh, or restart REAPER.
-
-The effects are installed in `Effects/sivabenepoivediamo/`, in a `MIDI`, `Pedals` or `Audio` subfolder. To update, use **Extensions > ReaPack > Synchronize packages**. ReaPack also does this on its own at startup, and every change to an effect is published as a new version.
-
-### Manual
-
-1. In REAPER, open **Options > Show REAPER resource path in explorer/finder**.
-2. Copy the `.jsfx` file into the `Effects` folder (or a subfolder of it).
-3. In the FX browser, press **F5** to refresh, or restart REAPER.
-
-### Using the effects
-
-Add the effect to a track:
-
-- **JS: Harmony (scale/chord MIDI processor)** or **JS: Block Chords (melody harmonizer)** on a MIDI track
-- **JS: ADT Double Tracker**, **JS: Boss CE-1 Chorus Ensemble**, **JS: Dallas Arbiter Rangemaster Treble Booster**, **JS: Maestro FZ-1 Fuzz-Tone** on an audio track
-
-REAPER stores slider values with the project and with FX presets. If you change the defaults in the file and an existing instance still shows the old values, add a fresh instance.
-
-## Credits
-
-- The scale library in **Harmony** (the scales and their names) comes from Francesco Balena, *The Scale Omnibus*.
-
-## Contributing
-
-These are personal experiments, but ideas and bug reports are welcome. Open an issue if something sounds wrong.
+[Back to top](#reaper-jsfx)
