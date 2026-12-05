@@ -656,12 +656,33 @@ The whole fuzz path runs at 2x oversampling, with a 4th-order Butterworth low-pa
 
 ## Installation
 
+### With ReaPack (recommended)
+
+[ReaPack](https://reapack.com) installs the effects for you and keeps them up to date.
+
+1. Install ReaPack if you do not have it yet (see [reapack.com](https://reapack.com)), then restart REAPER.
+2. Open **Extensions > ReaPack > Import repositories...** and paste this URL:
+   ```
+   https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/main/index.xml
+   ```
+3. Open **Extensions > ReaPack > Browse packages...** and search for the effect you want.
+4. Right-click it, choose **Install**, then click **Apply**.
+5. In the FX browser, press **F5** to refresh, or restart REAPER.
+
+The effects are installed in `Effects/sivabenepoivediamo/`, in a `MIDI`, `Pedals` or `Audio` subfolder. To update, use **Extensions > ReaPack > Synchronize packages**. ReaPack also does this on its own at startup, and every change to an effect is published as a new version.
+
+### Manual
+
 1. In REAPER, open **Options > Show REAPER resource path in explorer/finder**.
 2. Copy the `.jsfx` file into the `Effects` folder (or a subfolder of it).
 3. In the FX browser, press **F5** to refresh, or restart REAPER.
-4. Add the effect to a track:
-   - **JS: Harmony (scale/chord MIDI processor)** or **JS: Block Chords (melody harmonizer)** on a MIDI track
-   - **JS: ADT Double Tracker**, **JS: Boss CE-1 Chorus Ensemble**, **JS: Dallas Arbiter Rangemaster Treble Booster**, **JS: Maestro FZ-1 Fuzz-Tone** on an audio track
+
+### Using the effects
+
+Add the effect to a track:
+
+- **JS: Harmony (scale/chord MIDI processor)** or **JS: Block Chords (melody harmonizer)** on a MIDI track
+- **JS: ADT Double Tracker**, **JS: Boss CE-1 Chorus Ensemble**, **JS: Dallas Arbiter Rangemaster Treble Booster**, **JS: Maestro FZ-1 Fuzz-Tone** on an audio track
 
 REAPER stores slider values with the project and with FX presets. If you change the defaults in the file and an existing instance still shows the old values, add a fresh instance.
 
