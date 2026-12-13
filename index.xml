@@ -10,9 +10,9 @@
   </category>
   <category name="MIDI">
     <reapack name="Block Chords.jsfx" type="effect" desc="Block Chords">
-      <version name="1.2" author="sivabenepoivediamo" time="2026-12-13T11:33:15Z">
-        <changelog><![CDATA[author, interface]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/940a69a18c53fa4555882cca2ae61b73b067e1ef/Block%20Chords.jsfx</source>
+      <version name="1.3" author="sivabenepoivediamo" time="2026-12-13T11:47:35Z">
+        <changelog><![CDATA[feat: enharmonic accidentals, chord names]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/74389fd8da5f02e98756511d790f47b39b631b4b/Block%20Chords.jsfx</source>
       </version>
     </reapack>
     <reapack name="Harmony.jsfx" type="effect" desc="Harmony (scale/chord MIDI processor)">
