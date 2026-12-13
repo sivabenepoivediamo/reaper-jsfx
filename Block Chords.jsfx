@@ -1,6 +1,7 @@
 desc:Block Chords
 tags:MIDI harmony chord generator
-version:1.0
+author:Davide Fumai
+version:1.1
 
 // ---------------------------------------------------------------------------
 // Block Chords
@@ -18,68 +19,69 @@ version:1.0
 //    an octave below that doubling (drop 2 / drop 3 / drop 4).
 //
 // Put it before your instrument on a MIDI track and play single notes.
-// Choose the scale and the base shape from the category + list pickers, or
-// pick "Custom" and use the 12 toggles (relative to the root).
+// Choose the scale and the chord shape from the folder menus in the plugin
+// window, or pick "Custom" and click the notes on the keyboard.
+// The sliders are hidden but still saved with the project and automatable.
 // ---------------------------------------------------------------------------
 
-slider1:0<0,11,1{C,C#,D,D#,E,F,F#,G,G#,A,A#,B}>Root (key)
-slider2:0<0,12,1{Major and minor,European,Asian,Indian 1/3: Mela Bhavapriya .. Raga Gamakakriya,Indian 2/3: Raga Gandharavam .. Raga Nattai (desc),Indian 3/3: Raga Nattaikurinji .. Raga Zilaf,Pentatonic,Modal 1/2: Ionian b5 .. Locrian Dominant,Modal 2/2: Locrian bb7 .. Leading Whole-Tone,Jazz,Symmetric,Misc,Custom (use toggles below)}>Scale category
-slider3:0<0,20,1{Ionian (Major),Dorian,Phrygian,Lydian,Mixolydian,Aeolian (Natural Minor),Locrian,Melodic Minor,Dorian b2,Lydian Augmented,Lydian Dominant,Melodic Major,Half Diminished,Altered Dominant,Harmonic Minor,Locrian #6,Ionian Augmented,Romanian Minor,Phrygian Dominant,Lydian #2,Ultralocrian}>Scale - Major and minor
-slider4:0<0,37,1{Adonai Malakh,Enigmatic (asc),Enigmatic (desc),Enigmatic Minor,Enigmatic Mixed,Flamenco,Gypsy,Gypsy Hexatonic,Gypsy Inverse,Gypsy Minor,Hijaz Major,Houseini,Houzam,Hungarian Major,Hungarian Major Inverse,Hungarian Minor b2,Istrian,Jeths,Kiourdi,Magen Abot,Moorish Phrygian,Neapolitan Major,Neapolitan Major b4,Neapolitan Major b5,Neapolitan Minor,Harmonic Neapolitan Minor,Neseveri,Prokofiev,Prometheus,Prometheus Neapolitan,Romanian Major,Sabach,Sabach Maj7,Scottish Hexatonic,Sengiach,Shostakovich,Spanish Heptatonic,Spanish Octatonic}>Scale - European
-slider5:0<0,19,1{Honkoshi,Ichilkotsucho,Insen,Maqam Shadd'araban,Maqam Hijaz,Maqam Shawq Afza,Maqam Tarzanuyn,Nando-Kyemyonjo,Noh,Nohkan,Oriental,Oriental 2,Pelog,Persian,Ritzu,Sho,Sho #2,Takemitzu Tree 1,Takemitzu Tree 2,Youlan}>Scale - Asian
-slider6:0<0,53,1{Mela Bhavapriya,Mela Calanata,Mela Dhavalambari,Mela Dhatuvardhani,Mela Divyamani,Mela Ganamurti,Mela Gavambodhi,Mela Gayakapriya,Mela Hatakambari,Mela Jalarnava,Mela Jhalavarli,Mela Jhankaradhvani,Mela Jyotisvarupini,Mela Kantamani,Mela Manavati,Mela Naganandini,Mela Namanarayani,Mela Navanitam,Mela Nitimati,Mela Pavani,Mela Ragavardhani,Mela Raghupriya,Mela Ratnangi,Mela Rupavati,Mela Salaga,Mela Syamalangi,Mela Suvarnangi,Mela Tenarupi,Mela Venaspati,Mela Varunapriya,Mela Visvambhari,Mela Yagapriya,Raga Abhogi,Raga Aivarati,Raga Amarasenapriya,Raga Audav Tukhari,Raga Bhatiyar,Raga Bhinna Pancama,Raga Brindabani,Raga Bowli (asc),Raga Bowli (desc),Raga Budhamanohari,Raga Chandrajyoti,Raga Chandrakauns Kafi,Raga Chandrakauns Kiravani,Raga Chandrakauns Modern,Raga Chaya Todi,Raga Chinthamani,Raga Deshgaur,Raga Devaranjani,Raga Dhavalangam,Raga Dhavalashri,Raga Dipak,Raga Gamakakriya}>Scale - Indian 1/3
-slider7:0<0,53,1{Raga Gandharavam,Raga Gangatarangini,Raga Gaula,Raga Gaurikriya,Raga Ghantana,Raga Gopikatilaka,Raga Gowla (asc),Raga Gowla (desc),Raga Gurjari Todi,Raga Hamsadhvani,Raga Hansanandi,Raga Hamsa Vinodini,Raga Hari Nata,Raga Hejjajji,Raga Jaganmohanam,Raga Jivantika,Raga Jyoty,Raga Kalagada,Raga Kalakanthi,Raga Kalavati,Raga Kamalamanohari,Raga Kashyapi,Raga Kedaram (asc),Raga Kedaram (desc),Raga Khamach (asc),Raga Khamach (desc),Raga Kshanika,Raga Kumarapriya,Raga Kumurdaki,Raga Kuntvarali,Raga Lalita,Raga Lalita Bhairav,Raga Latika,Raga Madhukauns,Raga Malarani,Raga Malayamarutam,Raga Malahari (asc),Raga Malahari (desc),Raga Malkauns,Raga Malini,Raga Manaranjani,Raga Manavi,Raga Manohari,Raga Marwa Thaat,Raga Matha Kokila,Raga Megharamji,Raga Miam Ki Malhar,Raga Mohanangi,Raga Mruganandana,Raga Multani,Raga Nabhomani,Raga Nagagandhari,Raga Nattai (asc),Raga Nattai (desc)}>Scale - Indian 2/3
-slider8:0<0,51,1{Raga Nattaikurinji,Raga Navamanohari,Raga Neroshta,Raga Nishadi,Raga Padi,Raga Pahadi,Raga Paras (asc),Raga Paras (desc),Raga Priyadharshini,Raga Puruhutika,Raga Putrika,Raga Rageshri,Raga Ramkali,Raga Rangini,Raga Rasamanjari,Raga Rasavali,Raga Rasranjani,Raga Ratnakanthi,Raga Rudra Pancama,Raga Rukmangi,Raga Salagavarali,Raga Samudhra Priya,Raga Santanamanjari,Raga Sarasanana,Raga Sarasvati,Raga Saravati,Raga Saugandhini,Raga Saurashtra,Raga Shreeranjani,Raga Shri Kalyan,Raga Shubravarni,Raga Sindhura Kafi,Raga Sindhi-Bhairavi,Raga Siva Kambhoji,Raga Sorati,Raga Suddha Mukhari,Raga Suddha Simantini,Raga Syamalam,Raga Takka,Raga Tilang,Raga Trimurti,Raga Valaji,Raga Vasanta (asc),Raga Vasanta (desc),Raga Vegavahini (asc),Raga Vegavahini (desc),Raga Vijayanagari,Raga Vijayasri,Raga Vijayavasanta,Raga Viyogavarali,Raga Vutari,Raga Zilaf}>Scale - Indian 3/3
-slider9:0<0,43,1{Major Pentatonic,Suspended Pentatonic,Man Gong,Ritusen,Minor Pentatonic,Dorian Pentatonic,Kokin-Choshi,Raga Hindol,Han-Kumoi,Minor Pentatonic 7 b5,Ionian Pentatonic,Pelog Pentatonic,Raga Hamsanada,Raga Khamaji Durga,Dominant Pentatonic,Chaio,Chin,Kyemyonjo,Kung,In,Hirajoshi,Ake-Bono,Iwato,Major Pentatonic b2,Major Pentatonic b2 b5,Major Pentatonic b3,Major Pentatonic b6,Major Pentatonic b7 #9,Mixolydian Pentatonic,Tcherepnin Major Pentatonic,Altered Pentatonic,Locrian Pentatonic,Pentatonic Whole-Tone,Center-Cluster PentaMirror,Raga Nagaswaravali,Raga Chitthakarshini,Raga Hamsadhvani 2,Pyeong Jo,Raga Shailaja,Pygmy,Raga Mamata,Raga Kokil Pancham,Romanian Bacovia,Syrian Pentatonic}>Scale - Pentatonic
-slider10:0<0,31,1{Ionian b5,Ionian #5,Ionian Augmented #2,Ionian Augmented b9,Minor Hexatonic,Major Locrian,Jazz Minor #5,Full Minor All Flats,Dorian Aeolian,Dorian b2 b4,Dorian b2 Maj7,Dorian b9 #11,Phrygian Hexatonic,Phrygian Aeolian b4,Phrygian b4,Phrygian b4 Maj7,Double Phrygian,Ultraphrygian,Lydian Hexatonic,Lydian #2 Hexatonic,Lydian #2 #6,Lydian Dominant b6,Lydian Mixolydian,Lydian Diminished,Lydian #6,Lydian Augmented Dominant,Mixolydian Hexatonic,Mixolydian b5,Mixolydian Augmented,Mixolydian Augmented Maj9,Aeolian b1,Locrian Dominant}>Scale - Modal 1/2
-slider11:0<0,31,1{Locrian bb7,Locrian bb3 bb7,Locrian Maj7,Semilocrian b4,Superlocrian bb3,Superlocrian Maj7,Superlocrian bb6 bb7,Superlocrian #6,Ultralocrian bb3,Harmonic Major,Harmonic Major 2,Harmonic Minor b5,Harmonic Minor Inverse,Double Harmonic,Chromatic Dorian,Chromatic Dorian Inverse,Chromatic Diatonic Dorian,Chromatic Phrygian,Chromatic Phrygian Inverse,Chromatic Lydian,Chromatic Lydian Inverse,Chromatic Mixolydian,Chromatic Mixolydian 2,Chromatic Mixolydian Inverse,Chromatic Hypodorian,Chromatic Hypodorian Inverse,Chromatic Hypolydian,Chromatic Hypophrygian Inverse,Chromatic Permutated Diatonic Dorian,Major Minor Mixed,Minor Pentatonic with Leading Tones,Leading Whole-Tone}>Scale - Modal 2/2
-slider12:0<0,22,1{Blues,Blues Heptatonic,Blues Heptatonic 2,Blues Octatonic,Blues Enneatonic,Blues Enneatonic 2,Blues Dorian Hexatonic,Blues Phrygian,Blues Minor Maj7,Blues Modified,Blues Leading Tone,Rock 'n Roll,Bebop,Bebop Major,Bebop Major Hexatonic,Bebop Major Heptatonic,Bebop Minor,Bebop Dorian,Bebop Melodic Minor,Bebop Harmonic Minor,Bebop Half-diminished,Bebop Locrian,Bebop Chromatic}>Scale - Jazz
-slider13:0<0,21,1{Whole-Tone,Augmented,Inverted Augmented,Diminished,Diminished Half-tone,Chromatic,Tritone,Raga Neelangi,Messiaen 2nd Mode Truncated,Messiaen 3rd Mode,Messiaen 4th Mode,Messiaen 4th Mode Inverse,Messiaen 5th Mode,Messiaen 5th Mode Inverse,Messiaen 6th Mode,Messiaen 6th Mode Inverse,Messiaen 7th Mode,Messiaen 7th Mode Inverse,Genus Chromaticum,Two-semitone Tritone,Symmetrical Decatonic,Van Der Host}>Scale - Symmetric
-slider14:0<0,9,1{Algerian Octatonic,Algerian,Eskimo Hexatonic,Eskimo Hexatonic 2,Hamel,Hawaiian,LG Octatonic,Pyramid Hexatonic,Nonatonic 2,Symmetrical Nonatonic}>Scale - Misc
-slider15:1<0,1,1{Off,On}>Custom scale: 1
-slider16:0<0,1,1{Off,On}>Custom scale: b2
-slider17:1<0,1,1{Off,On}>Custom scale: 2
-slider18:0<0,1,1{Off,On}>Custom scale: b3
-slider19:1<0,1,1{Off,On}>Custom scale: 3
-slider20:1<0,1,1{Off,On}>Custom scale: 4
-slider21:0<0,1,1{Off,On}>Custom scale: b5
-slider22:1<0,1,1{Off,On}>Custom scale: 5
-slider23:0<0,1,1{Off,On}>Custom scale: b6
-slider24:1<0,1,1{Off,On}>Custom scale: 6
-slider25:0<0,1,1{Off,On}>Custom scale: b7
-slider26:1<0,1,1{Off,On}>Custom scale: 7
-slider27:1<0,11,1{Triads,Sixth chords,Seventh chords,Ninth chords,Eleventh chords,Thirteenth chords,Altered dominants,Suspended and added tone,Symmetric and cluster,Polychords and hybrids,Classical chromatic harmony,Custom (use toggles below)}>Base shape category
-slider28:0<0,10,1{Major,Minor,Diminished,Augmented,Sus2,Sus4,Open Fifth (power chord),Major Flat Five (b5),Minor Sharp Five (#5),Phrygian Triad,Lydian Triad}>Base shape - Triads
-slider29:0<0,6,1{Major Sixth (6),Minor Sixth (min6),Sixth Sus Four (6sus4),Sixth Flat Five (6b5),Sixth Sharp Five (6#5),Major Six-Nine (6/9),Minor Six-Nine (min6/9)}>Base shape - Sixth chords
-slider30:0<0,13,1{Major Seventh (maj7),Dominant Seventh (7),Minor Seventh (min7),Minor Major Seventh (minMaj7),Diminished Seventh (dim7),Half-Diminished (min7b5),Augmented Major Seventh (maj7#5),Augmented Seventh (7#5),Major Seventh Flat Five (maj7b5),Diminished Major Seventh (dimMaj7),Seventh Sus Four (7sus4),Seventh Sus Two (7sus2),Major Seventh Sus Four (maj7sus4),Major Seventh Sus Two (maj7sus2)}>Base shape - Seventh chords
-slider31:0<0,13,1{Major Ninth (maj9),Dominant Ninth (9),Minor Ninth (min9),Minor Major Ninth (minMaj9),Dominant Flat Ninth (7b9),Dominant Sharp Ninth (7#9),Half-Diminished Ninth (min9b5),Diminished Ninth (dim9),Diminished Flat Ninth (dim7b9),Augmented Ninth (9#5),Major Ninth Sharp Five (maj9#5),Ninth Sus Four (9sus4),Add Nine (add9),Minor Add Nine (min add9)}>Base shape - Ninth chords
-slider32:0<0,8,1{Major Eleventh (maj11),Dominant Eleventh (11),Minor Eleventh (min11),Minor Major Eleventh (minMaj11),Dominant Sharp Eleventh (7#11),Major Sharp Eleventh (maj7#11),Add Eleven (add11),Add Sharp Eleven (add#11),Half-Diminished Eleventh (min11b5)}>Base shape - Eleventh chords
-slider33:0<0,4,1{Major Thirteenth (maj13),Dominant Thirteenth (13),Minor Thirteenth (min13),Dominant Thirteenth Flat Nine (13b9),Dominant Thirteenth Sharp Eleven (13#11)}>Base shape - Thirteenth chords
-slider34:0<0,7,1{Seventh Flat Five (7b5),Seventh Flat Nine Flat Five (7b9b5),Seventh Flat Nine Sharp Five (7b9#5),Seventh Sharp Nine Flat Five (7#9b5),Seventh Sharp Nine Sharp Five (7#9#5),Altered Dominant (7alt),Thirteenth Flat Nine (13b9 alt),Thirteenth Sharp Nine (13#9 alt)}>Base shape - Altered dominants
-slider35:0<0,3,1{Sus2 Sus4 (add both),Add Flat Nine (add b9),Add Sharp Nine (add #9),Seven Six (7/6 dominant+6)}>Base shape - Suspended and added tone
-slider36:0<0,11,1{Whole Tone Tetrad,Whole Tone Scale (hexad),Chromatic Cluster (3 semitones),Chromatic Cluster (4 semitones),Quartal Triad (fourths),Quartal Tetrad (fourths),So What Chord,Mystic Chord (Scriabin),Tritone Stack,Secundal Triad (seconds),Secundal Tetrad (seconds),Viennese Trichord}>Base shape - Symmetric and cluster
-slider37:0<0,8,1{Major over Minor (bitonal),Slash: Minor Triad over Flat Six Bass,Hendrix Chord (7#9),Elektra Chord,Farben Chord (Schoenberg),Contrary Motion Chord,Tristan Chord,Magic Chord (Bartok),Petrushka Chord}>Base shape - Polychords and hybrids
-slider38:0<0,1,1{Italian Augmented Sixth (It+6),French Augmented Sixth (Fr+6)}>Base shape - Classical chromatic harmony
-slider39:1<0,1,1{Off,On}>Custom shape: 1
-slider40:0<0,1,1{Off,On}>Custom shape: b2
-slider41:0<0,1,1{Off,On}>Custom shape: 2
-slider42:0<0,1,1{Off,On}>Custom shape: b3
-slider43:1<0,1,1{Off,On}>Custom shape: 3
-slider44:0<0,1,1{Off,On}>Custom shape: 4
-slider45:0<0,1,1{Off,On}>Custom shape: b5
-slider46:1<0,1,1{Off,On}>Custom shape: 5
-slider47:0<0,1,1{Off,On}>Custom shape: b6
-slider48:1<0,1,1{Off,On}>Custom shape: 6
-slider49:0<0,1,1{Off,On}>Custom shape: b7
-slider50:0<0,1,1{Off,On}>Custom shape: 7
-slider51:0<0,1,1{Off,On}>Drop voice 2
-slider52:0<0,1,1{Off,On}>Drop voice 3
-slider53:0<0,1,1{Off,On}>Drop voice 4
-slider54:1<0,1,1{Off,On}>Out-of-scale notes: transpose whole chord
-slider55:1<0,1,1{Off,On}>Bass doubling (octave below melody)
-slider56:85<10,150,1>Harmony velocity (% of melody)
-slider57:60<0,127,1>Harmonize from note (MIDI)
-slider58:127<0,127,1>Harmonize up to note (MIDI)
+slider1:0<0,11,1{C,C#,D,D#,E,F,F#,G,G#,A,A#,B}>-Root (key)
+slider2:0<0,12,1{Major and minor,European,Asian,Indian 1/3: Mela Bhavapriya .. Raga Gamakakriya,Indian 2/3: Raga Gandharavam .. Raga Nattai (desc),Indian 3/3: Raga Nattaikurinji .. Raga Zilaf,Pentatonic,Modal 1/2: Ionian b5 .. Locrian Dominant,Modal 2/2: Locrian bb7 .. Leading Whole-Tone,Jazz,Symmetric,Misc,Custom (use toggles below)}>-Scale category
+slider3:0<0,20,1{Ionian (Major),Dorian,Phrygian,Lydian,Mixolydian,Aeolian (Natural Minor),Locrian,Melodic Minor,Dorian b2,Lydian Augmented,Lydian Dominant,Melodic Major,Half Diminished,Altered Dominant,Harmonic Minor,Locrian #6,Ionian Augmented,Romanian Minor,Phrygian Dominant,Lydian #2,Ultralocrian}>-Scale - Major and minor
+slider4:0<0,37,1{Adonai Malakh,Enigmatic (asc),Enigmatic (desc),Enigmatic Minor,Enigmatic Mixed,Flamenco,Gypsy,Gypsy Hexatonic,Gypsy Inverse,Gypsy Minor,Hijaz Major,Houseini,Houzam,Hungarian Major,Hungarian Major Inverse,Hungarian Minor b2,Istrian,Jeths,Kiourdi,Magen Abot,Moorish Phrygian,Neapolitan Major,Neapolitan Major b4,Neapolitan Major b5,Neapolitan Minor,Harmonic Neapolitan Minor,Neseveri,Prokofiev,Prometheus,Prometheus Neapolitan,Romanian Major,Sabach,Sabach Maj7,Scottish Hexatonic,Sengiach,Shostakovich,Spanish Heptatonic,Spanish Octatonic}>-Scale - European
+slider5:0<0,19,1{Honkoshi,Ichilkotsucho,Insen,Maqam Shadd'araban,Maqam Hijaz,Maqam Shawq Afza,Maqam Tarzanuyn,Nando-Kyemyonjo,Noh,Nohkan,Oriental,Oriental 2,Pelog,Persian,Ritzu,Sho,Sho #2,Takemitzu Tree 1,Takemitzu Tree 2,Youlan}>-Scale - Asian
+slider6:0<0,53,1{Mela Bhavapriya,Mela Calanata,Mela Dhavalambari,Mela Dhatuvardhani,Mela Divyamani,Mela Ganamurti,Mela Gavambodhi,Mela Gayakapriya,Mela Hatakambari,Mela Jalarnava,Mela Jhalavarli,Mela Jhankaradhvani,Mela Jyotisvarupini,Mela Kantamani,Mela Manavati,Mela Naganandini,Mela Namanarayani,Mela Navanitam,Mela Nitimati,Mela Pavani,Mela Ragavardhani,Mela Raghupriya,Mela Ratnangi,Mela Rupavati,Mela Salaga,Mela Syamalangi,Mela Suvarnangi,Mela Tenarupi,Mela Venaspati,Mela Varunapriya,Mela Visvambhari,Mela Yagapriya,Raga Abhogi,Raga Aivarati,Raga Amarasenapriya,Raga Audav Tukhari,Raga Bhatiyar,Raga Bhinna Pancama,Raga Brindabani,Raga Bowli (asc),Raga Bowli (desc),Raga Budhamanohari,Raga Chandrajyoti,Raga Chandrakauns Kafi,Raga Chandrakauns Kiravani,Raga Chandrakauns Modern,Raga Chaya Todi,Raga Chinthamani,Raga Deshgaur,Raga Devaranjani,Raga Dhavalangam,Raga Dhavalashri,Raga Dipak,Raga Gamakakriya}>-Scale - Indian 1/3
+slider7:0<0,53,1{Raga Gandharavam,Raga Gangatarangini,Raga Gaula,Raga Gaurikriya,Raga Ghantana,Raga Gopikatilaka,Raga Gowla (asc),Raga Gowla (desc),Raga Gurjari Todi,Raga Hamsadhvani,Raga Hansanandi,Raga Hamsa Vinodini,Raga Hari Nata,Raga Hejjajji,Raga Jaganmohanam,Raga Jivantika,Raga Jyoty,Raga Kalagada,Raga Kalakanthi,Raga Kalavati,Raga Kamalamanohari,Raga Kashyapi,Raga Kedaram (asc),Raga Kedaram (desc),Raga Khamach (asc),Raga Khamach (desc),Raga Kshanika,Raga Kumarapriya,Raga Kumurdaki,Raga Kuntvarali,Raga Lalita,Raga Lalita Bhairav,Raga Latika,Raga Madhukauns,Raga Malarani,Raga Malayamarutam,Raga Malahari (asc),Raga Malahari (desc),Raga Malkauns,Raga Malini,Raga Manaranjani,Raga Manavi,Raga Manohari,Raga Marwa Thaat,Raga Matha Kokila,Raga Megharamji,Raga Miam Ki Malhar,Raga Mohanangi,Raga Mruganandana,Raga Multani,Raga Nabhomani,Raga Nagagandhari,Raga Nattai (asc),Raga Nattai (desc)}>-Scale - Indian 2/3
+slider8:0<0,51,1{Raga Nattaikurinji,Raga Navamanohari,Raga Neroshta,Raga Nishadi,Raga Padi,Raga Pahadi,Raga Paras (asc),Raga Paras (desc),Raga Priyadharshini,Raga Puruhutika,Raga Putrika,Raga Rageshri,Raga Ramkali,Raga Rangini,Raga Rasamanjari,Raga Rasavali,Raga Rasranjani,Raga Ratnakanthi,Raga Rudra Pancama,Raga Rukmangi,Raga Salagavarali,Raga Samudhra Priya,Raga Santanamanjari,Raga Sarasanana,Raga Sarasvati,Raga Saravati,Raga Saugandhini,Raga Saurashtra,Raga Shreeranjani,Raga Shri Kalyan,Raga Shubravarni,Raga Sindhura Kafi,Raga Sindhi-Bhairavi,Raga Siva Kambhoji,Raga Sorati,Raga Suddha Mukhari,Raga Suddha Simantini,Raga Syamalam,Raga Takka,Raga Tilang,Raga Trimurti,Raga Valaji,Raga Vasanta (asc),Raga Vasanta (desc),Raga Vegavahini (asc),Raga Vegavahini (desc),Raga Vijayanagari,Raga Vijayasri,Raga Vijayavasanta,Raga Viyogavarali,Raga Vutari,Raga Zilaf}>-Scale - Indian 3/3
+slider9:0<0,43,1{Major Pentatonic,Suspended Pentatonic,Man Gong,Ritusen,Minor Pentatonic,Dorian Pentatonic,Kokin-Choshi,Raga Hindol,Han-Kumoi,Minor Pentatonic 7 b5,Ionian Pentatonic,Pelog Pentatonic,Raga Hamsanada,Raga Khamaji Durga,Dominant Pentatonic,Chaio,Chin,Kyemyonjo,Kung,In,Hirajoshi,Ake-Bono,Iwato,Major Pentatonic b2,Major Pentatonic b2 b5,Major Pentatonic b3,Major Pentatonic b6,Major Pentatonic b7 #9,Mixolydian Pentatonic,Tcherepnin Major Pentatonic,Altered Pentatonic,Locrian Pentatonic,Pentatonic Whole-Tone,Center-Cluster PentaMirror,Raga Nagaswaravali,Raga Chitthakarshini,Raga Hamsadhvani 2,Pyeong Jo,Raga Shailaja,Pygmy,Raga Mamata,Raga Kokil Pancham,Romanian Bacovia,Syrian Pentatonic}>-Scale - Pentatonic
+slider10:0<0,31,1{Ionian b5,Ionian #5,Ionian Augmented #2,Ionian Augmented b9,Minor Hexatonic,Major Locrian,Jazz Minor #5,Full Minor All Flats,Dorian Aeolian,Dorian b2 b4,Dorian b2 Maj7,Dorian b9 #11,Phrygian Hexatonic,Phrygian Aeolian b4,Phrygian b4,Phrygian b4 Maj7,Double Phrygian,Ultraphrygian,Lydian Hexatonic,Lydian #2 Hexatonic,Lydian #2 #6,Lydian Dominant b6,Lydian Mixolydian,Lydian Diminished,Lydian #6,Lydian Augmented Dominant,Mixolydian Hexatonic,Mixolydian b5,Mixolydian Augmented,Mixolydian Augmented Maj9,Aeolian b1,Locrian Dominant}>-Scale - Modal 1/2
+slider11:0<0,31,1{Locrian bb7,Locrian bb3 bb7,Locrian Maj7,Semilocrian b4,Superlocrian bb3,Superlocrian Maj7,Superlocrian bb6 bb7,Superlocrian #6,Ultralocrian bb3,Harmonic Major,Harmonic Major 2,Harmonic Minor b5,Harmonic Minor Inverse,Double Harmonic,Chromatic Dorian,Chromatic Dorian Inverse,Chromatic Diatonic Dorian,Chromatic Phrygian,Chromatic Phrygian Inverse,Chromatic Lydian,Chromatic Lydian Inverse,Chromatic Mixolydian,Chromatic Mixolydian 2,Chromatic Mixolydian Inverse,Chromatic Hypodorian,Chromatic Hypodorian Inverse,Chromatic Hypolydian,Chromatic Hypophrygian Inverse,Chromatic Permutated Diatonic Dorian,Major Minor Mixed,Minor Pentatonic with Leading Tones,Leading Whole-Tone}>-Scale - Modal 2/2
+slider12:0<0,22,1{Blues,Blues Heptatonic,Blues Heptatonic 2,Blues Octatonic,Blues Enneatonic,Blues Enneatonic 2,Blues Dorian Hexatonic,Blues Phrygian,Blues Minor Maj7,Blues Modified,Blues Leading Tone,Rock 'n Roll,Bebop,Bebop Major,Bebop Major Hexatonic,Bebop Major Heptatonic,Bebop Minor,Bebop Dorian,Bebop Melodic Minor,Bebop Harmonic Minor,Bebop Half-diminished,Bebop Locrian,Bebop Chromatic}>-Scale - Jazz
+slider13:0<0,21,1{Whole-Tone,Augmented,Inverted Augmented,Diminished,Diminished Half-tone,Chromatic,Tritone,Raga Neelangi,Messiaen 2nd Mode Truncated,Messiaen 3rd Mode,Messiaen 4th Mode,Messiaen 4th Mode Inverse,Messiaen 5th Mode,Messiaen 5th Mode Inverse,Messiaen 6th Mode,Messiaen 6th Mode Inverse,Messiaen 7th Mode,Messiaen 7th Mode Inverse,Genus Chromaticum,Two-semitone Tritone,Symmetrical Decatonic,Van Der Host}>-Scale - Symmetric
+slider14:0<0,9,1{Algerian Octatonic,Algerian,Eskimo Hexatonic,Eskimo Hexatonic 2,Hamel,Hawaiian,LG Octatonic,Pyramid Hexatonic,Nonatonic 2,Symmetrical Nonatonic}>-Scale - Misc
+slider15:1<0,1,1{Off,On}>-Custom scale: 1
+slider16:0<0,1,1{Off,On}>-Custom scale: b2
+slider17:1<0,1,1{Off,On}>-Custom scale: 2
+slider18:0<0,1,1{Off,On}>-Custom scale: b3
+slider19:1<0,1,1{Off,On}>-Custom scale: 3
+slider20:1<0,1,1{Off,On}>-Custom scale: 4
+slider21:0<0,1,1{Off,On}>-Custom scale: b5
+slider22:1<0,1,1{Off,On}>-Custom scale: 5
+slider23:0<0,1,1{Off,On}>-Custom scale: b6
+slider24:1<0,1,1{Off,On}>-Custom scale: 6
+slider25:0<0,1,1{Off,On}>-Custom scale: b7
+slider26:1<0,1,1{Off,On}>-Custom scale: 7
+slider27:1<0,11,1{Triads,Sixth chords,Seventh chords,Ninth chords,Eleventh chords,Thirteenth chords,Altered dominants,Suspended and added tone,Symmetric and cluster,Polychords and hybrids,Classical chromatic harmony,Custom (use toggles below)}>-Base shape category
+slider28:0<0,10,1{Major,Minor,Diminished,Augmented,Sus2,Sus4,Open Fifth (power chord),Major Flat Five (b5),Minor Sharp Five (#5),Phrygian Triad,Lydian Triad}>-Base shape - Triads
+slider29:0<0,6,1{Major Sixth (6),Minor Sixth (min6),Sixth Sus Four (6sus4),Sixth Flat Five (6b5),Sixth Sharp Five (6#5),Major Six-Nine (6/9),Minor Six-Nine (min6/9)}>-Base shape - Sixth chords
+slider30:0<0,13,1{Major Seventh (maj7),Dominant Seventh (7),Minor Seventh (min7),Minor Major Seventh (minMaj7),Diminished Seventh (dim7),Half-Diminished (min7b5),Augmented Major Seventh (maj7#5),Augmented Seventh (7#5),Major Seventh Flat Five (maj7b5),Diminished Major Seventh (dimMaj7),Seventh Sus Four (7sus4),Seventh Sus Two (7sus2),Major Seventh Sus Four (maj7sus4),Major Seventh Sus Two (maj7sus2)}>-Base shape - Seventh chords
+slider31:0<0,13,1{Major Ninth (maj9),Dominant Ninth (9),Minor Ninth (min9),Minor Major Ninth (minMaj9),Dominant Flat Ninth (7b9),Dominant Sharp Ninth (7#9),Half-Diminished Ninth (min9b5),Diminished Ninth (dim9),Diminished Flat Ninth (dim7b9),Augmented Ninth (9#5),Major Ninth Sharp Five (maj9#5),Ninth Sus Four (9sus4),Add Nine (add9),Minor Add Nine (min add9)}>-Base shape - Ninth chords
+slider32:0<0,8,1{Major Eleventh (maj11),Dominant Eleventh (11),Minor Eleventh (min11),Minor Major Eleventh (minMaj11),Dominant Sharp Eleventh (7#11),Major Sharp Eleventh (maj7#11),Add Eleven (add11),Add Sharp Eleven (add#11),Half-Diminished Eleventh (min11b5)}>-Base shape - Eleventh chords
+slider33:0<0,4,1{Major Thirteenth (maj13),Dominant Thirteenth (13),Minor Thirteenth (min13),Dominant Thirteenth Flat Nine (13b9),Dominant Thirteenth Sharp Eleven (13#11)}>-Base shape - Thirteenth chords
+slider34:0<0,7,1{Seventh Flat Five (7b5),Seventh Flat Nine Flat Five (7b9b5),Seventh Flat Nine Sharp Five (7b9#5),Seventh Sharp Nine Flat Five (7#9b5),Seventh Sharp Nine Sharp Five (7#9#5),Altered Dominant (7alt),Thirteenth Flat Nine (13b9 alt),Thirteenth Sharp Nine (13#9 alt)}>-Base shape - Altered dominants
+slider35:0<0,3,1{Sus2 Sus4 (add both),Add Flat Nine (add b9),Add Sharp Nine (add #9),Seven Six (7/6 dominant+6)}>-Base shape - Suspended and added tone
+slider36:0<0,11,1{Whole Tone Tetrad,Whole Tone Scale (hexad),Chromatic Cluster (3 semitones),Chromatic Cluster (4 semitones),Quartal Triad (fourths),Quartal Tetrad (fourths),So What Chord,Mystic Chord (Scriabin),Tritone Stack,Secundal Triad (seconds),Secundal Tetrad (seconds),Viennese Trichord}>-Base shape - Symmetric and cluster
+slider37:0<0,8,1{Major over Minor (bitonal),Slash: Minor Triad over Flat Six Bass,Hendrix Chord (7#9),Elektra Chord,Farben Chord (Schoenberg),Contrary Motion Chord,Tristan Chord,Magic Chord (Bartok),Petrushka Chord}>-Base shape - Polychords and hybrids
+slider38:0<0,1,1{Italian Augmented Sixth (It+6),French Augmented Sixth (Fr+6)}>-Base shape - Classical chromatic harmony
+slider39:1<0,1,1{Off,On}>-Custom shape: 1
+slider40:0<0,1,1{Off,On}>-Custom shape: b2
+slider41:0<0,1,1{Off,On}>-Custom shape: 2
+slider42:0<0,1,1{Off,On}>-Custom shape: b3
+slider43:1<0,1,1{Off,On}>-Custom shape: 3
+slider44:0<0,1,1{Off,On}>-Custom shape: 4
+slider45:0<0,1,1{Off,On}>-Custom shape: b5
+slider46:1<0,1,1{Off,On}>-Custom shape: 5
+slider47:0<0,1,1{Off,On}>-Custom shape: b6
+slider48:1<0,1,1{Off,On}>-Custom shape: 6
+slider49:0<0,1,1{Off,On}>-Custom shape: b7
+slider50:0<0,1,1{Off,On}>-Custom shape: 7
+slider51:0<0,1,1{Off,On}>-Drop voice 2
+slider52:0<0,1,1{Off,On}>-Drop voice 3
+slider53:0<0,1,1{Off,On}>-Drop voice 4
+slider54:1<0,1,1{Off,On}>-Out-of-scale notes: transpose whole chord
+slider55:1<0,1,1{Off,On}>-Bass doubling (octave below melody)
+slider56:85<10,150,1>-Harmony velocity (% of melody)
+slider57:60<0,127,1>-Harmonize from note (MIDI)
+slider58:127<0,127,1>-Harmonize up to note (MIDI)
 
 in_pin:none
 out_pin:none
@@ -341,68 +343,357 @@ GSC[0]=0; GSC[1]=11; GSC[2]=18; GSC[3]=32; GSC[4]=46; GSC[5]=55; GSC[6]=60; GSC[
 
 outN = 0;
 
+// ----- menu names -----
+SGN = 3000;  SNM = 3020;  HGN = 3040;  HNM = 3060;
+MNU = #menu;  ITM = #item;  FLD = #folder;
+NSC = 402;  NSHP = 95;   // library sizes
+SGN[0] = "Major and minor";
+SNM[0] = "Ionian (Major)|Dorian|Phrygian|Lydian|Mixolydian|Aeolian (Natural Minor)|Locrian|Melodic Minor|Dorian b2|Lydian Augmented|Lydian Dominant|Melodic Major|Half Diminished|Altered Dominant|Harmonic Minor|Locrian #6|Ionian Augmented|Romanian Minor|Phrygian Dominant|Lydian #2|Ultralocrian";
+SGN[1] = "European";
+SNM[1] = "Adonai Malakh|Enigmatic (asc)|Enigmatic (desc)|Enigmatic Minor|Enigmatic Mixed|Flamenco|Gypsy|Gypsy Hexatonic|Gypsy Inverse|Gypsy Minor|Hijaz Major|Houseini|Houzam|Hungarian Major|Hungarian Major Inverse|Hungarian Minor b2|Istrian|Jeths|Kiourdi|Magen Abot|Moorish Phrygian|Neapolitan Major|Neapolitan Major b4|Neapolitan Major b5|Neapolitan Minor|Harmonic Neapolitan Minor|Neseveri|Prokofiev|Prometheus|Prometheus Neapolitan|Romanian Major|Sabach|Sabach Maj7|Scottish Hexatonic|Sengiach|Shostakovich|Spanish Heptatonic|Spanish Octatonic";
+SGN[2] = "Asian";
+SNM[2] = "Honkoshi|Ichilkotsucho|Insen|Maqam Shadd'araban|Maqam Hijaz|Maqam Shawq Afza|Maqam Tarzanuyn|Nando-Kyemyonjo|Noh|Nohkan|Oriental|Oriental 2|Pelog|Persian|Ritzu|Sho|Sho #2|Takemitzu Tree 1|Takemitzu Tree 2|Youlan";
+SGN[3] = "Indian 1/3: Mela Bhavapriya .. Raga Gamakakriya";
+SNM[3] = "Mela Bhavapriya|Mela Calanata|Mela Dhavalambari|Mela Dhatuvardhani|Mela Divyamani|Mela Ganamurti|Mela Gavambodhi|Mela Gayakapriya|Mela Hatakambari|Mela Jalarnava|Mela Jhalavarli|Mela Jhankaradhvani|Mela Jyotisvarupini|Mela Kantamani|Mela Manavati|Mela Naganandini|Mela Namanarayani|Mela Navanitam|Mela Nitimati|Mela Pavani|Mela Ragavardhani|Mela Raghupriya|Mela Ratnangi|Mela Rupavati|Mela Salaga|Mela Syamalangi|Mela Suvarnangi|Mela Tenarupi|Mela Venaspati|Mela Varunapriya|Mela Visvambhari|Mela Yagapriya|Raga Abhogi|Raga Aivarati|Raga Amarasenapriya|Raga Audav Tukhari|Raga Bhatiyar|Raga Bhinna Pancama|Raga Brindabani|Raga Bowli (asc)|Raga Bowli (desc)|Raga Budhamanohari|Raga Chandrajyoti|Raga Chandrakauns Kafi|Raga Chandrakauns Kiravani|Raga Chandrakauns Modern|Raga Chaya Todi|Raga Chinthamani|Raga Deshgaur|Raga Devaranjani|Raga Dhavalangam|Raga Dhavalashri|Raga Dipak|Raga Gamakakriya";
+SGN[4] = "Indian 2/3: Raga Gandharavam .. Raga Nattai (desc)";
+SNM[4] = "Raga Gandharavam|Raga Gangatarangini|Raga Gaula|Raga Gaurikriya|Raga Ghantana|Raga Gopikatilaka|Raga Gowla (asc)|Raga Gowla (desc)|Raga Gurjari Todi|Raga Hamsadhvani|Raga Hansanandi|Raga Hamsa Vinodini|Raga Hari Nata|Raga Hejjajji|Raga Jaganmohanam|Raga Jivantika|Raga Jyoty|Raga Kalagada|Raga Kalakanthi|Raga Kalavati|Raga Kamalamanohari|Raga Kashyapi|Raga Kedaram (asc)|Raga Kedaram (desc)|Raga Khamach (asc)|Raga Khamach (desc)|Raga Kshanika|Raga Kumarapriya|Raga Kumurdaki|Raga Kuntvarali|Raga Lalita|Raga Lalita Bhairav|Raga Latika|Raga Madhukauns|Raga Malarani|Raga Malayamarutam|Raga Malahari (asc)|Raga Malahari (desc)|Raga Malkauns|Raga Malini|Raga Manaranjani|Raga Manavi|Raga Manohari|Raga Marwa Thaat|Raga Matha Kokila|Raga Megharamji|Raga Miam Ki Malhar|Raga Mohanangi|Raga Mruganandana|Raga Multani|Raga Nabhomani|Raga Nagagandhari|Raga Nattai (asc)|Raga Nattai (desc)";
+SGN[5] = "Indian 3/3: Raga Nattaikurinji .. Raga Zilaf";
+SNM[5] = "Raga Nattaikurinji|Raga Navamanohari|Raga Neroshta|Raga Nishadi|Raga Padi|Raga Pahadi|Raga Paras (asc)|Raga Paras (desc)|Raga Priyadharshini|Raga Puruhutika|Raga Putrika|Raga Rageshri|Raga Ramkali|Raga Rangini|Raga Rasamanjari|Raga Rasavali|Raga Rasranjani|Raga Ratnakanthi|Raga Rudra Pancama|Raga Rukmangi|Raga Salagavarali|Raga Samudhra Priya|Raga Santanamanjari|Raga Sarasanana|Raga Sarasvati|Raga Saravati|Raga Saugandhini|Raga Saurashtra|Raga Shreeranjani|Raga Shri Kalyan|Raga Shubravarni|Raga Sindhura Kafi|Raga Sindhi-Bhairavi|Raga Siva Kambhoji|Raga Sorati|Raga Suddha Mukhari|Raga Suddha Simantini|Raga Syamalam|Raga Takka|Raga Tilang|Raga Trimurti|Raga Valaji|Raga Vasanta (asc)|Raga Vasanta (desc)|Raga Vegavahini (asc)|Raga Vegavahini (desc)|Raga Vijayanagari|Raga Vijayasri|Raga Vijayavasanta|Raga Viyogavarali|Raga Vutari|Raga Zilaf";
+SGN[6] = "Pentatonic";
+SNM[6] = "Major Pentatonic|Suspended Pentatonic|Man Gong|Ritusen|Minor Pentatonic|Dorian Pentatonic|Kokin-Choshi|Raga Hindol|Han-Kumoi|Minor Pentatonic 7 b5|Ionian Pentatonic|Pelog Pentatonic|Raga Hamsanada|Raga Khamaji Durga|Dominant Pentatonic|Chaio|Chin|Kyemyonjo|Kung|In|Hirajoshi|Ake-Bono|Iwato|Major Pentatonic b2|Major Pentatonic b2 b5|Major Pentatonic b3|Major Pentatonic b6|Major Pentatonic b7 #9|Mixolydian Pentatonic|Tcherepnin Major Pentatonic|Altered Pentatonic|Locrian Pentatonic|Pentatonic Whole-Tone|Center-Cluster PentaMirror|Raga Nagaswaravali|Raga Chitthakarshini|Raga Hamsadhvani 2|Pyeong Jo|Raga Shailaja|Pygmy|Raga Mamata|Raga Kokil Pancham|Romanian Bacovia|Syrian Pentatonic";
+SGN[7] = "Modal 1/2: Ionian b5 .. Locrian Dominant";
+SNM[7] = "Ionian b5|Ionian #5|Ionian Augmented #2|Ionian Augmented b9|Minor Hexatonic|Major Locrian|Jazz Minor #5|Full Minor All Flats|Dorian Aeolian|Dorian b2 b4|Dorian b2 Maj7|Dorian b9 #11|Phrygian Hexatonic|Phrygian Aeolian b4|Phrygian b4|Phrygian b4 Maj7|Double Phrygian|Ultraphrygian|Lydian Hexatonic|Lydian #2 Hexatonic|Lydian #2 #6|Lydian Dominant b6|Lydian Mixolydian|Lydian Diminished|Lydian #6|Lydian Augmented Dominant|Mixolydian Hexatonic|Mixolydian b5|Mixolydian Augmented|Mixolydian Augmented Maj9|Aeolian b1|Locrian Dominant";
+SGN[8] = "Modal 2/2: Locrian bb7 .. Leading Whole-Tone";
+SNM[8] = "Locrian bb7|Locrian bb3 bb7|Locrian Maj7|Semilocrian b4|Superlocrian bb3|Superlocrian Maj7|Superlocrian bb6 bb7|Superlocrian #6|Ultralocrian bb3|Harmonic Major|Harmonic Major 2|Harmonic Minor b5|Harmonic Minor Inverse|Double Harmonic|Chromatic Dorian|Chromatic Dorian Inverse|Chromatic Diatonic Dorian|Chromatic Phrygian|Chromatic Phrygian Inverse|Chromatic Lydian|Chromatic Lydian Inverse|Chromatic Mixolydian|Chromatic Mixolydian 2|Chromatic Mixolydian Inverse|Chromatic Hypodorian|Chromatic Hypodorian Inverse|Chromatic Hypolydian|Chromatic Hypophrygian Inverse|Chromatic Permutated Diatonic Dorian|Major Minor Mixed|Minor Pentatonic with Leading Tones|Leading Whole-Tone";
+SGN[9] = "Jazz";
+SNM[9] = "Blues|Blues Heptatonic|Blues Heptatonic 2|Blues Octatonic|Blues Enneatonic|Blues Enneatonic 2|Blues Dorian Hexatonic|Blues Phrygian|Blues Minor Maj7|Blues Modified|Blues Leading Tone|Rock 'n Roll|Bebop|Bebop Major|Bebop Major Hexatonic|Bebop Major Heptatonic|Bebop Minor|Bebop Dorian|Bebop Melodic Minor|Bebop Harmonic Minor|Bebop Half-diminished|Bebop Locrian|Bebop Chromatic";
+SGN[10] = "Symmetric";
+SNM[10] = "Whole-Tone|Augmented|Inverted Augmented|Diminished|Diminished Half-tone|Chromatic|Tritone|Raga Neelangi|Messiaen 2nd Mode Truncated|Messiaen 3rd Mode|Messiaen 4th Mode|Messiaen 4th Mode Inverse|Messiaen 5th Mode|Messiaen 5th Mode Inverse|Messiaen 6th Mode|Messiaen 6th Mode Inverse|Messiaen 7th Mode|Messiaen 7th Mode Inverse|Genus Chromaticum|Two-semitone Tritone|Symmetrical Decatonic|Van Der Host";
+SGN[11] = "Misc";
+SNM[11] = "Algerian Octatonic|Algerian|Eskimo Hexatonic|Eskimo Hexatonic 2|Hamel|Hawaiian|LG Octatonic|Pyramid Hexatonic|Nonatonic 2|Symmetrical Nonatonic";
+HGN[0] = "Triads";
+HNM[0] = "Major|Minor|Diminished|Augmented|Sus2|Sus4|Open Fifth (power chord)|Major Flat Five (b5)|Minor Sharp Five (#5)|Phrygian Triad|Lydian Triad";
+HGN[1] = "Sixth chords";
+HNM[1] = "Major Sixth (6)|Minor Sixth (min6)|Sixth Sus Four (6sus4)|Sixth Flat Five (6b5)|Sixth Sharp Five (6#5)|Major Six-Nine (6/9)|Minor Six-Nine (min6/9)";
+HGN[2] = "Seventh chords";
+HNM[2] = "Major Seventh (maj7)|Dominant Seventh (7)|Minor Seventh (min7)|Minor Major Seventh (minMaj7)|Diminished Seventh (dim7)|Half-Diminished (min7b5)|Augmented Major Seventh (maj7#5)|Augmented Seventh (7#5)|Major Seventh Flat Five (maj7b5)|Diminished Major Seventh (dimMaj7)|Seventh Sus Four (7sus4)|Seventh Sus Two (7sus2)|Major Seventh Sus Four (maj7sus4)|Major Seventh Sus Two (maj7sus2)";
+HGN[3] = "Ninth chords";
+HNM[3] = "Major Ninth (maj9)|Dominant Ninth (9)|Minor Ninth (min9)|Minor Major Ninth (minMaj9)|Dominant Flat Ninth (7b9)|Dominant Sharp Ninth (7#9)|Half-Diminished Ninth (min9b5)|Diminished Ninth (dim9)|Diminished Flat Ninth (dim7b9)|Augmented Ninth (9#5)|Major Ninth Sharp Five (maj9#5)|Ninth Sus Four (9sus4)|Add Nine (add9)|Minor Add Nine (min add9)";
+HGN[4] = "Eleventh chords";
+HNM[4] = "Major Eleventh (maj11)|Dominant Eleventh (11)|Minor Eleventh (min11)|Minor Major Eleventh (minMaj11)|Dominant Sharp Eleventh (7#11)|Major Sharp Eleventh (maj7#11)|Add Eleven (add11)|Add Sharp Eleven (add#11)|Half-Diminished Eleventh (min11b5)";
+HGN[5] = "Thirteenth chords";
+HNM[5] = "Major Thirteenth (maj13)|Dominant Thirteenth (13)|Minor Thirteenth (min13)|Dominant Thirteenth Flat Nine (13b9)|Dominant Thirteenth Sharp Eleven (13#11)";
+HGN[6] = "Altered dominants";
+HNM[6] = "Seventh Flat Five (7b5)|Seventh Flat Nine Flat Five (7b9b5)|Seventh Flat Nine Sharp Five (7b9#5)|Seventh Sharp Nine Flat Five (7#9b5)|Seventh Sharp Nine Sharp Five (7#9#5)|Altered Dominant (7alt)|Thirteenth Flat Nine (13b9 alt)|Thirteenth Sharp Nine (13#9 alt)";
+HGN[7] = "Suspended and added tone";
+HNM[7] = "Sus2 Sus4 (add both)|Add Flat Nine (add b9)|Add Sharp Nine (add #9)|Seven Six (7/6 dominant+6)";
+HGN[8] = "Symmetric and cluster";
+HNM[8] = "Whole Tone Tetrad|Whole Tone Scale (hexad)|Chromatic Cluster (3 semitones)|Chromatic Cluster (4 semitones)|Quartal Triad (fourths)|Quartal Tetrad (fourths)|So What Chord|Mystic Chord (Scriabin)|Tritone Stack|Secundal Triad (seconds)|Secundal Tetrad (seconds)|Viennese Trichord";
+HGN[9] = "Polychords and hybrids";
+HNM[9] = "Major over Minor (bitonal)|Slash: Minor Triad over Flat Six Bass|Hendrix Chord (7#9)|Elektra Chord|Farben Chord (Schoenberg)|Contrary Motion Chord|Tristan Chord|Magic Chord (Bartok)|Petrushka Chord";
+HGN[10] = "Classical chromatic harmony";
+HNM[10] = "Italian Augmented Sixth (It+6)|French Augmented Sixth (Fr+6)";
+
+// ---------------------------------------------------------------------------
+// settings -> engine
+// ---------------------------------------------------------------------------
+function scale_mask() local(g, m, b) (
+  g = floor(slider(2) + 0.5);
+  g < NSG ? (
+    m = LS[GSS[g] + slider(SB + g)];
+  ) : (
+    m = 0; b = 0;
+    while (b < 12) ( m += (slider(CSB + b) >= 0.5) * pow(2, b); b += 1; );
+  );
+  m;
+);
+
+function shape_mask() local(g, m, b) (
+  g = floor(slider(CGRP) + 0.5);
+  g < NCG ? (
+    m = LH[GSC[g] + slider(HB + g)];
+  ) : (
+    m = 0; b = 0;
+    while (b < 12) ( m += (slider(CHB + b) >= 0.5) * pow(2, b); b += 1; );
+  );
+  m;
+);
+
+function update() local(b, mask, smask) (
+  scRoot = slider(1);
+  mask = scale_mask();
+  scN = 0; b = 0;
+  while (b < 12) (
+    (mask & pow(2, b)) != 0 ? ( SC[scN] = b; SCP[scN] = mod12(scRoot + b); scN += 1; );
+    b += 1;
+  );
+  scN == 0 ? ( SC[0] = 0; SCP[0] = scRoot; scN = 1; );
+
+  smask = shape_mask();
+  shN = 0; b = 0;
+  while (b < 12) (
+    (smask & pow(2, b)) != 0 ? ( SHP[shN] = mod12(scRoot + b); shN += 1; );
+    b += 1;
+  );
+  shN == 0 ? ( SHP[0] = scRoot; shN = 1; );
+
+  DRF[1] = slider(S_DR2) >= 0.5;
+  DRF[2] = slider(S_DR3) >= 0.5;
+  DRF[3] = slider(S_DR4) >= 0.5;
+  TWHOLE = slider(S_TW) >= 0.5;
+  DBLON = slider(S_DBL) >= 0.5;
+  HVEL = slider(S_HV);
+  rlo = slider(S_LO);
+  rhi = slider(S_HI);
+);
+
+// ---------------------------------------------------------------------------
+// user interface
+// ---------------------------------------------------------------------------
+// set a slider from the UI, tell REAPER, and have @block pick it up
+function set_param(n, v) (
+  slider(n) = v;
+  slider_automate(pow(2, n - 1));
+  dirty = 1;
+);
+
+// copy the n-th entry of a "a|b|c" list into dest
+function get_item(dest, list, n) local(i, len, k, start, fin) (
+  len = strlen(list);
+  i = 0; k = 0; start = 0; fin = len;
+  while (i < len) (
+    str_getchar(list, i) == $'|' ? (
+      k == n ? ( fin = i; i = len; ) : ( start = i + 1; );
+      k += 1;
+    );
+    i += 1;
+  );
+  strcpy_substr(dest, list, start, fin - start);
+);
+
+function count_items(list) local(i, len, k) (
+  len = strlen(list); k = 1; i = 0;
+  while (i < len) ( str_getchar(list, i) == $'|' ? k += 1; i += 1; );
+  k;
+);
+
+// position of the current choice in one long list (the last one is Custom)
+function cur_scale() local(g) (
+  g = floor(slider(2) + 0.5);
+  g < NSG ? GSS[g] + slider(SB + g) : NSC;
+);
+function cur_shape() local(g) (
+  g = floor(slider(CGRP) + 0.5);
+  g < NCG ? GSC[g] + slider(HB + g) : NSHP;
+);
+
+function pick_scale(flat) local(g) (
+  flat >= NSC ? (
+    set_param(2, NSG);
+  ) : (
+    g = NSG - 1;
+    while (GSS[g] > flat) ( g -= 1; );
+    set_param(SB + g, flat - GSS[g]);
+    set_param(2, g);
+  );
+);
+function pick_shape(flat) local(g) (
+  flat >= NSHP ? (
+    set_param(CGRP, NCG);
+  ) : (
+    g = NCG - 1;
+    while (GSC[g] > flat) ( g -= 1; );
+    set_param(HB + g, flat - GSC[g]);
+    set_param(CGRP, g);
+  );
+);
+
+// one submenu per folder; returns the chosen position or -1
+function folder_menu(groups, lists, ngroups, cur) local(g, i, n, flat, r) (
+  strcpy(MNU, "");
+  flat = 0; g = 0;
+  while (g < ngroups) (
+    strcat(MNU, ">");
+    strcat(MNU, groups[g]);
+    strcat(MNU, "|");
+    n = count_items(lists[g]);
+    i = 0;
+    while (i < n) (
+      i == n - 1 ? strcat(MNU, "<");
+      flat == cur ? strcat(MNU, "!");
+      get_item(ITM, lists[g], i);
+      strcat(MNU, ITM);
+      strcat(MNU, "|");
+      flat += 1; i += 1;
+    );
+    g += 1;
+  );
+  strcat(MNU, "|");
+  flat == cur ? strcat(MNU, "!");
+  strcat(MNU, "Custom (choose your own notes)");
+  r = gfx_showmenu(MNU);
+  r - 1;
+);
+
+// ----- drawing helpers (design units, scaled to the window) -----
+function X(x) ( ox + x * S; );
+function Y(y) ( y * S; );
+
+function col(hex) (
+  gfx_set((floor(hex / 65536) & 255) / 255, (floor(hex / 256) & 255) / 255, (hex & 255) / 255, 1);
+);
+
+function box(x, y, w, h, hex) (
+  col(hex);
+  gfx_rect(X(x), Y(y), w * S, h * S, 1);
+);
+
+// flags: 0 left, 1 centred (both vertically centred)
+function text(x, y, w, h, str, flags, hex) (
+  col(hex);
+  gfx_x = X(x); gfx_y = Y(y);
+  gfx_drawstr(str, flags | 4, X(x + w), Y(y + h));
+);
+
+function font(size) ( gfx_setfont(1, "Arial", max(8, floor(size * S))); );
+
+function over(x, y, w, h) (
+  mouse_x >= X(x) && mouse_x < X(x + w) && mouse_y >= Y(y) && mouse_y < Y(y + h);
+);
+
+function hit(x, y, w, h) ( click && over(x, y, w, h); );
+
+function button(x, y, w, h, label, on) (
+  box(x, y, w, h, on ? C_ACCENT : (over(x, y, w, h) ? C_HOVER : C_CTRL));
+  text(x, y, w, h, label, 1, on ? C_INK : C_TEXT);
+  hit(x, y, w, h);
+);
+
+function toggle(x, y, w, h, n, label) (
+  button(x, y, w, h, label, slider(n) >= 0.5) ? set_param(n, slider(n) >= 0.5 ? 0 : 1);
+);
+
+// folder picker with previous / next arrows
+function picker(y, is_shape) local(g, cur, total, r, ng) (
+  cur = is_shape ? cur_shape() : cur_scale();
+  total = is_shape ? NSHP : NSC;
+  ng = is_shape ? NCG : NSG;
+  g = floor(slider(is_shape ? CGRP : 2) + 0.5);
+  g < ng ? (
+    strcpy(FLD, is_shape ? HGN[g] : SGN[g]);
+    get_item(ITM, is_shape ? HNM[g] : SNM[g], slider((is_shape ? HB : SB) + g));
+  ) : (
+    strcpy(FLD, "Click the keys below to choose notes");
+    strcpy(ITM, "Custom");
+  );
+
+  box(54, y, 452, 46, over(54, y, 452, 46) ? C_HOVER : C_CTRL);
+  font(18); text(68, y + 4, 408, 22, ITM, 0, C_TEXT);
+  font(12); text(68, y + 26, 408, 16, FLD, 0, C_MUTED);
+  // drop-down triangle
+  col(C_MUTED);
+  gfx_triangle(X(482), Y(y + 20), X(494), Y(y + 20), X(488), Y(y + 27));
+
+  font(14);
+  button(18, y, 32, 46, "<", 0) ? (
+    cur = cur - 1 < 0 || cur >= total ? total - 1 : cur - 1;
+    is_shape ? pick_shape(cur) : pick_scale(cur);
+  );
+  button(510, y, 32, 46, ">", 0) ? (
+    cur = cur + 1 >= total ? 0 : cur + 1;
+    is_shape ? pick_shape(cur) : pick_scale(cur);
+  );
+
+  hit(54, y, 452, 46) ? (
+    gfx_x = X(54); gfx_y = Y(y + 46);
+    is_shape ? (
+      r = folder_menu(HGN, HNM, NCG, cur);
+      r >= 0 ? pick_shape(r);
+    ) : (
+      r = folder_menu(SGN, SNM, NSG, cur);
+      r >= 0 ? pick_scale(r);
+    );
+    click = 0;
+  );
+);
+
+// one-octave keyboard, C to B. Lit keys are in the set, the dot marks the key.
+function key_cell(x, y, w, h, pc, black, mask, lit) local(bit, on, n) (
+  bit = mod12(pc - slider(1));
+  on = (mask & pow(2, bit)) != 0;
+  box(x, y, w, h, on ? lit : (black ? C_BLACK : C_WHITE));
+  on ? (
+    strcpy(ITM, "");
+    pc_name(ITM, pc);
+    font(12);
+    text(x, y + h - 18, w, 16, ITM, 1, C_INK);
+  );
+  bit == 0 ? box(x + w / 2 - 3, y + h - 25, 6, 6, on || !black ? C_INK : C_WHITE);
+);
+
+function keyboard(y, mask, lit, custom, custom_base) local(i, pc, ww, x, hitpc, bit) (
+  ww = 524 / 7;
+  hitpc = -1;
+  // white keys
+  i = 0;
+  while (i < 7) (
+    pc = str_getchar("ACEFHJL", i) - $'A';
+    x = 18 + i * ww;
+    key_cell(x, y, ww - 2, 66, pc, 0, mask, lit);
+    hit(x, y, ww - 2, 66) ? hitpc = pc;
+    i += 1;
+  );
+  // black keys sit on top and win the click
+  i = 0;
+  while (i < 7) (
+    i != 2 && i != 6 ? (
+      pc = str_getchar("ACEFHJL", i) - $'A' + 1;
+      x = 18 + (i + 1) * ww - 23;
+      box(x - 2, y, 48, 42, C_BG);
+      key_cell(x, y, 44, 40, pc, 1, mask, lit);
+      hit(x, y, 44, 40) ? hitpc = pc;
+    );
+    i += 1;
+  );
+  (custom && hitpc >= 0) ? (
+    bit = mod12(hitpc - slider(1));
+    set_param(custom_base + bit, slider(custom_base + bit) >= 0.5 ? 0 : 1);
+  );
+);
+
+// horizontal drag control
+function drag_bar(y, n, lo, hi, label, is_note) local(v, f) (
+  hit(184, y, 358, 22) ? drag = n;
+  drag == n ? (
+    v = floor(lo + min(1, max(0, (mouse_x - X(184)) / (358 * S))) * (hi - lo) + 0.5);
+    v != slider(n) ? set_param(n, v);
+  );
+  f = (slider(n) - lo) / (hi - lo);
+  box(184, y, 358, 22, C_CTRL);
+  box(184, y, 358 * f, 22, C_FILL);
+  font(13);
+  text(18, y, 160, 22, label, 0, C_MUTED);
+  strcpy(ITM, "");
+  is_note ? (
+    note_name(ITM, slider(n));
+  ) : (
+    sprintf(ITM, "%d%%", slider(n));
+  );
+  text(184, y, 358, 22, ITM, 1, C_TEXT);
+);
+
+C_BG = 0x222933;  C_CTRL = 0x323C49;  C_HOVER = 0x3E4A5A;  C_FILL = 0x50627A;
+C_TEXT = 0xEEF0F3;  C_MUTED = 0x9AA7B6;  C_INK = 0x11161D;
+C_WHITE = 0xD8D5CC;  C_BLACK = 0x0E1116;
+C_SCALE = 0x45BFAE;  C_SHAPE = 0xF2B24B;  C_ACCENT = 0x9DB8E8;
+gfx_ext_retina = 1;
+drag = 0;  lmb = 0;
+
 @slider
-scRoot = slider(1);
-
-// ----- scale -----
-g = slider(2);
-g < NSG ? (
-  mask = LS[GSS[g] + slider(SB + g)];
-) : (
-  mask = 0; b = 0;
-  while (b < 12) ( mask += (slider(CSB + b) >= 0.5) * pow(2, b); b += 1; );
-);
-scN = 0; b = 0;
-while (b < 12) (
-  (mask & pow(2, b)) != 0 ? ( SC[scN] = b; SCP[scN] = mod12(scRoot + b); scN += 1; );
-  b += 1;
-);
-scN == 0 ? ( SC[0] = 0; SCP[0] = scRoot; scN = 1; );
-
-// ----- base shape -----
-g2 = slider(CGRP);
-g2 < NCG ? (
-  smask = LH[GSC[g2] + slider(HB + g2)];
-) : (
-  smask = 0; b = 0;
-  while (b < 12) ( smask += (slider(CHB + b) >= 0.5) * pow(2, b); b += 1; );
-);
-shN = 0; b = 0;
-while (b < 12) (
-  (smask & pow(2, b)) != 0 ? ( SHP[shN] = mod12(scRoot + b); shN += 1; );
-  b += 1;
-);
-shN == 0 ? ( SHP[0] = scRoot; shN = 1; );
-
-// ----- options -----
-DRF[1] = slider(S_DR2) >= 0.5;
-DRF[2] = slider(S_DR3) >= 0.5;
-DRF[3] = slider(S_DR4) >= 0.5;
-TWHOLE = slider(S_TW) >= 0.5;
-DBLON = slider(S_DBL) >= 0.5;
-HVEL = slider(S_HV);
-rlo = slider(S_LO);
-rhi = slider(S_HI);
-
-// ----- show only the pickers that matter -----
-i = 0;
-while (i < NSG) ( slider_show(pow(2, SB + i - 1), g == i); i += 1; );
-i = 0;
-while (i < 12) ( slider_show(pow(2, CSB + i - 1), g == NSG); i += 1; );
-i = 0;
-while (i < NCG) ( slider_show(pow(2, HB + i - 1), g2 == i); i += 1; );
-i = 0;
-while (i < 12) ( slider_show(pow(2, CHB + i - 1), g2 == NCG); i += 1; );
-
-// ----- info text -----
-strcpy(#scalestr, "Scale:");
-i = 0;
-while (i < scN) ( strcat(#scalestr, " "); pc_name(#scalestr, SCP[i]); i += 1; );
-strcpy(#shapestr, "Base shape:");
-i = 0;
-while (i < shN) ( strcat(#shapestr, " "); pc_name(#shapestr, SHP[i]); i += 1; );
+update();
 
 @block
+dirty ? ( dirty = 0; update(); );
 while (midirecv(offs, m1, m2, m3)) (
   st = m1 & 0xF0;
   ch = m1 & 0x0F;
@@ -420,9 +711,54 @@ while (midirecv(offs, m1, m2, m3)) (
   );
 );
 
-@gfx 520 64
-gfx_r = 0.85; gfx_g = 0.85; gfx_b = 0.85; gfx_a = 1;
-gfx_x = 10; gfx_y = 6;  gfx_drawstr(#scalestr);
-gfx_x = 10; gfx_y = 24; gfx_drawstr(#shapestr);
-gfx_x = 10; gfx_y = 42; gfx_drawstr(#chordstr);
+@gfx 560 530
+S = min(gfx_w / 560, gfx_h / 530);
+ox = max(0, (gfx_w - 560 * S) / 2);
+down = mouse_cap & 1;
+click = down && !lmb;
+lmb = down;
+!down ? drag = 0;
 
+col(C_BG);
+gfx_rect(0, 0, gfx_w, gfx_h, 1);
+
+// ----- key -----
+font(14); text(18, 14, 40, 28, "Key", 0, C_MUTED);
+i = 0;
+while (i < 12) (
+  strcpy(#keyname, "");
+  pc_name(#keyname, i);
+  button(62 + i * 40, 14, 38, 28, #keyname, slider(1) == i) ? set_param(1, i);
+  i += 1;
+);
+
+// ----- scale -----
+font(14); text(18, 54, 200, 18, "Scale", 0, C_SCALE);
+picker(76, 0);
+keyboard(128, scale_mask(), C_SCALE, slider(2) >= NSG, CSB);
+
+// ----- chord shape -----
+font(14); text(18, 204, 200, 18, "Chord shape", 0, C_SHAPE);
+picker(226, 1);
+keyboard(278, shape_mask(), C_SHAPE, slider(CGRP) >= NCG, CHB);
+
+// ----- voicing -----
+font(13);
+toggle(18, 358, 76, 28, S_DR2, "Drop 2");
+toggle(98, 358, 76, 28, S_DR3, "Drop 3");
+toggle(178, 358, 76, 28, S_DR4, "Drop 4");
+toggle(258, 358, 284, 28, S_DBL, "Double melody an octave below");
+toggle(18, 390, 524, 28, S_TW, "Move the whole chord for out-of-scale notes");
+
+// ----- amounts -----
+drag_bar(428, S_HV, 10, 150, "Harmony velocity", 0);
+drag_bar(454, S_LO, 0, 127, "Harmonize from note", 1);
+drag_bar(480, S_HI, 0, 127, "Harmonize up to note", 1);
+
+// ----- readout -----
+font(14);
+strlen(#chordstr) > 0 ? (
+  text(18, 506, 524, 20, #chordstr, 0, C_TEXT);
+) : (
+  text(18, 506, 524, 20, "Play a note to hear a chord", 0, C_MUTED);
+);
