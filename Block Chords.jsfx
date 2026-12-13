@@ -1,7 +1,6 @@
 desc:Block Chords
 tags:MIDI harmony chord generator
-author:Davide Fumai
-version:1.1
+version:1.2
 
 // ---------------------------------------------------------------------------
 // Block Chords
@@ -83,6 +82,8 @@ slider56:85<10,150,1>-Harmony velocity (% of melody)
 slider57:60<0,127,1>-Harmonize from note (MIDI)
 slider58:127<0,127,1>-Harmonize up to note (MIDI)
 
+slider59:0<0,2,1{Auto,Sharps,Flats}>-Note names: Accidentals
+
 in_pin:none
 out_pin:none
 options:no_meter
@@ -92,7 +93,7 @@ options:no_meter
 NSG = 12;  NCG = 11;
 SB = 3;  CSB = 15;  CGRP = 27;  HB = 28;  CHB = 39;
 S_DR2 = 51;  S_DR3 = 52;  S_DR4 = 53;
-S_TW = 54;  S_DBL = 55;  S_HV = 56;  S_LO = 57;  S_HI = 58;
+S_ACC = 59;  S_TW = 54;  S_DBL = 55;  S_HV = 56;  S_LO = 57;  S_HI = 58;
 
 // ----- memory map -----
 SC = 0;        // scale steps, ascending (relative to root)
@@ -109,8 +110,6 @@ CNT = 4000;    // [ch*128+note] number of chord notes sounding for that input no
 REFC = 6100;   // [ch*128+pitch] reference count of output notes
 STORE = 9000;  // [(ch*128+note)*8+slot] output pitches of each held input note
 
-// string handles (named strings are not directly accessible inside functions)
-NMS = #nm;  CHS = #chordstr;
 memset(CNT, 0, 2048);
 memset(REFC, 0, 2048);
 
@@ -262,24 +261,11 @@ function chord_off(ch, note, ov, offs) local(key, j) global(CNT, STORE) (
   CNT[key] = 0;
 );
 
-function pc_name(dest, pc) global(NMS) (
-  sprintf(NMS, "%c", str_getchar("CCDDEFFGGAAB", pc));
-  strcat(dest, NMS);
-  str_getchar("010100101010", pc) == '1' ? ( strcat(dest, "#"); );
-);
-
-function note_name(dest, midi) global(NMS) (
-  pc_name(dest, mod12(midi));
-  sprintf(NMS, "%d", floor(midi / 12) - 1);
-  strcat(dest, NMS);
-);
-
-function chord_on(ch, note, vel, offs) local(key, j, p, v, s, dup) global(CNT, STORE, OUT, outN, HVEL, CHS) (
+function chord_on(ch, note, vel, offs) local(key, j, p, v, s, dup) global(CNT, STORE, OUT, outN, HVEL, LAST, lastN) (
   key = ch * 128 + note;
   CNT[key] > 0 ? ( chord_off(ch, note, 64, offs); );
   harmonize(note);
   CNT[key] = 0;
-  strcpy(CHS, "Last chord:");
   j = 0;
   while (j < outN) (
     p = OUT[j];
@@ -289,12 +275,12 @@ function chord_on(ch, note, vel, offs) local(key, j, p, v, s, dup) global(CNT, S
       v = j == 0 ? vel : max(1, min(127, floor(vel * HVEL / 100 + 0.5)));
       play_note(ch, p, v, offs);
       STORE[key * 8 + CNT[key]] = p;
+      LAST[CNT[key]] = p;
       CNT[key] += 1;
-      strcat(CHS, " ");
-      note_name(CHS, p);
     );
     j += 1;
   );
+  lastN = CNT[key];
 );
 
 // ---------------------------------------------------------------------------
@@ -353,17 +339,17 @@ SGN[1] = "European";
 SNM[1] = "Adonai Malakh|Enigmatic (asc)|Enigmatic (desc)|Enigmatic Minor|Enigmatic Mixed|Flamenco|Gypsy|Gypsy Hexatonic|Gypsy Inverse|Gypsy Minor|Hijaz Major|Houseini|Houzam|Hungarian Major|Hungarian Major Inverse|Hungarian Minor b2|Istrian|Jeths|Kiourdi|Magen Abot|Moorish Phrygian|Neapolitan Major|Neapolitan Major b4|Neapolitan Major b5|Neapolitan Minor|Harmonic Neapolitan Minor|Neseveri|Prokofiev|Prometheus|Prometheus Neapolitan|Romanian Major|Sabach|Sabach Maj7|Scottish Hexatonic|Sengiach|Shostakovich|Spanish Heptatonic|Spanish Octatonic";
 SGN[2] = "Asian";
 SNM[2] = "Honkoshi|Ichilkotsucho|Insen|Maqam Shadd'araban|Maqam Hijaz|Maqam Shawq Afza|Maqam Tarzanuyn|Nando-Kyemyonjo|Noh|Nohkan|Oriental|Oriental 2|Pelog|Persian|Ritzu|Sho|Sho #2|Takemitzu Tree 1|Takemitzu Tree 2|Youlan";
-SGN[3] = "Indian 1/3: Mela Bhavapriya .. Raga Gamakakriya";
+SGN[3] = "Indian";
 SNM[3] = "Mela Bhavapriya|Mela Calanata|Mela Dhavalambari|Mela Dhatuvardhani|Mela Divyamani|Mela Ganamurti|Mela Gavambodhi|Mela Gayakapriya|Mela Hatakambari|Mela Jalarnava|Mela Jhalavarli|Mela Jhankaradhvani|Mela Jyotisvarupini|Mela Kantamani|Mela Manavati|Mela Naganandini|Mela Namanarayani|Mela Navanitam|Mela Nitimati|Mela Pavani|Mela Ragavardhani|Mela Raghupriya|Mela Ratnangi|Mela Rupavati|Mela Salaga|Mela Syamalangi|Mela Suvarnangi|Mela Tenarupi|Mela Venaspati|Mela Varunapriya|Mela Visvambhari|Mela Yagapriya|Raga Abhogi|Raga Aivarati|Raga Amarasenapriya|Raga Audav Tukhari|Raga Bhatiyar|Raga Bhinna Pancama|Raga Brindabani|Raga Bowli (asc)|Raga Bowli (desc)|Raga Budhamanohari|Raga Chandrajyoti|Raga Chandrakauns Kafi|Raga Chandrakauns Kiravani|Raga Chandrakauns Modern|Raga Chaya Todi|Raga Chinthamani|Raga Deshgaur|Raga Devaranjani|Raga Dhavalangam|Raga Dhavalashri|Raga Dipak|Raga Gamakakriya";
-SGN[4] = "Indian 2/3: Raga Gandharavam .. Raga Nattai (desc)";
+SGN[4] = "Indian";
 SNM[4] = "Raga Gandharavam|Raga Gangatarangini|Raga Gaula|Raga Gaurikriya|Raga Ghantana|Raga Gopikatilaka|Raga Gowla (asc)|Raga Gowla (desc)|Raga Gurjari Todi|Raga Hamsadhvani|Raga Hansanandi|Raga Hamsa Vinodini|Raga Hari Nata|Raga Hejjajji|Raga Jaganmohanam|Raga Jivantika|Raga Jyoty|Raga Kalagada|Raga Kalakanthi|Raga Kalavati|Raga Kamalamanohari|Raga Kashyapi|Raga Kedaram (asc)|Raga Kedaram (desc)|Raga Khamach (asc)|Raga Khamach (desc)|Raga Kshanika|Raga Kumarapriya|Raga Kumurdaki|Raga Kuntvarali|Raga Lalita|Raga Lalita Bhairav|Raga Latika|Raga Madhukauns|Raga Malarani|Raga Malayamarutam|Raga Malahari (asc)|Raga Malahari (desc)|Raga Malkauns|Raga Malini|Raga Manaranjani|Raga Manavi|Raga Manohari|Raga Marwa Thaat|Raga Matha Kokila|Raga Megharamji|Raga Miam Ki Malhar|Raga Mohanangi|Raga Mruganandana|Raga Multani|Raga Nabhomani|Raga Nagagandhari|Raga Nattai (asc)|Raga Nattai (desc)";
-SGN[5] = "Indian 3/3: Raga Nattaikurinji .. Raga Zilaf";
+SGN[5] = "Indian";
 SNM[5] = "Raga Nattaikurinji|Raga Navamanohari|Raga Neroshta|Raga Nishadi|Raga Padi|Raga Pahadi|Raga Paras (asc)|Raga Paras (desc)|Raga Priyadharshini|Raga Puruhutika|Raga Putrika|Raga Rageshri|Raga Ramkali|Raga Rangini|Raga Rasamanjari|Raga Rasavali|Raga Rasranjani|Raga Ratnakanthi|Raga Rudra Pancama|Raga Rukmangi|Raga Salagavarali|Raga Samudhra Priya|Raga Santanamanjari|Raga Sarasanana|Raga Sarasvati|Raga Saravati|Raga Saugandhini|Raga Saurashtra|Raga Shreeranjani|Raga Shri Kalyan|Raga Shubravarni|Raga Sindhura Kafi|Raga Sindhi-Bhairavi|Raga Siva Kambhoji|Raga Sorati|Raga Suddha Mukhari|Raga Suddha Simantini|Raga Syamalam|Raga Takka|Raga Tilang|Raga Trimurti|Raga Valaji|Raga Vasanta (asc)|Raga Vasanta (desc)|Raga Vegavahini (asc)|Raga Vegavahini (desc)|Raga Vijayanagari|Raga Vijayasri|Raga Vijayavasanta|Raga Viyogavarali|Raga Vutari|Raga Zilaf";
 SGN[6] = "Pentatonic";
 SNM[6] = "Major Pentatonic|Suspended Pentatonic|Man Gong|Ritusen|Minor Pentatonic|Dorian Pentatonic|Kokin-Choshi|Raga Hindol|Han-Kumoi|Minor Pentatonic 7 b5|Ionian Pentatonic|Pelog Pentatonic|Raga Hamsanada|Raga Khamaji Durga|Dominant Pentatonic|Chaio|Chin|Kyemyonjo|Kung|In|Hirajoshi|Ake-Bono|Iwato|Major Pentatonic b2|Major Pentatonic b2 b5|Major Pentatonic b3|Major Pentatonic b6|Major Pentatonic b7 #9|Mixolydian Pentatonic|Tcherepnin Major Pentatonic|Altered Pentatonic|Locrian Pentatonic|Pentatonic Whole-Tone|Center-Cluster PentaMirror|Raga Nagaswaravali|Raga Chitthakarshini|Raga Hamsadhvani 2|Pyeong Jo|Raga Shailaja|Pygmy|Raga Mamata|Raga Kokil Pancham|Romanian Bacovia|Syrian Pentatonic";
-SGN[7] = "Modal 1/2: Ionian b5 .. Locrian Dominant";
+SGN[7] = "Modal";
 SNM[7] = "Ionian b5|Ionian #5|Ionian Augmented #2|Ionian Augmented b9|Minor Hexatonic|Major Locrian|Jazz Minor #5|Full Minor All Flats|Dorian Aeolian|Dorian b2 b4|Dorian b2 Maj7|Dorian b9 #11|Phrygian Hexatonic|Phrygian Aeolian b4|Phrygian b4|Phrygian b4 Maj7|Double Phrygian|Ultraphrygian|Lydian Hexatonic|Lydian #2 Hexatonic|Lydian #2 #6|Lydian Dominant b6|Lydian Mixolydian|Lydian Diminished|Lydian #6|Lydian Augmented Dominant|Mixolydian Hexatonic|Mixolydian b5|Mixolydian Augmented|Mixolydian Augmented Maj9|Aeolian b1|Locrian Dominant";
-SGN[8] = "Modal 2/2: Locrian bb7 .. Leading Whole-Tone";
+SGN[8] = "Modal";
 SNM[8] = "Locrian bb7|Locrian bb3 bb7|Locrian Maj7|Semilocrian b4|Superlocrian bb3|Superlocrian Maj7|Superlocrian bb6 bb7|Superlocrian #6|Ultralocrian bb3|Harmonic Major|Harmonic Major 2|Harmonic Minor b5|Harmonic Minor Inverse|Double Harmonic|Chromatic Dorian|Chromatic Dorian Inverse|Chromatic Diatonic Dorian|Chromatic Phrygian|Chromatic Phrygian Inverse|Chromatic Lydian|Chromatic Lydian Inverse|Chromatic Mixolydian|Chromatic Mixolydian 2|Chromatic Mixolydian Inverse|Chromatic Hypodorian|Chromatic Hypodorian Inverse|Chromatic Hypolydian|Chromatic Hypophrygian Inverse|Chromatic Permutated Diatonic Dorian|Major Minor Mixed|Minor Pentatonic with Leading Tones|Leading Whole-Tone";
 SGN[9] = "Jazz";
 SNM[9] = "Blues|Blues Heptatonic|Blues Heptatonic 2|Blues Octatonic|Blues Enneatonic|Blues Enneatonic 2|Blues Dorian Hexatonic|Blues Phrygian|Blues Minor Maj7|Blues Modified|Blues Leading Tone|Rock 'n Roll|Bebop|Bebop Major|Bebop Major Hexatonic|Bebop Major Heptatonic|Bebop Minor|Bebop Dorian|Bebop Melodic Minor|Bebop Harmonic Minor|Bebop Half-diminished|Bebop Locrian|Bebop Chromatic";
@@ -509,17 +495,21 @@ function pick_shape(flat) local(g) (
 );
 
 // one submenu per folder; returns the chosen position or -1
-function folder_menu(groups, lists, ngroups, cur) local(g, i, n, flat, r) (
+function folder_menu(groups, lists, ngroups, cur) local(g, i, n, flat, r, last) (
   strcpy(MNU, "");
   flat = 0; g = 0;
   while (g < ngroups) (
-    strcat(MNU, ">");
-    strcat(MNU, groups[g]);
-    strcat(MNU, "|");
+    // neighbouring groups with the same name share one folder
+    (g == 0 || strcmp(groups[g], groups[g - 1]) != 0) ? (
+      strcat(MNU, ">");
+      strcat(MNU, groups[g]);
+      strcat(MNU, "|");
+    );
+    last = g == ngroups - 1 || strcmp(groups[g], groups[g + 1]) != 0;
     n = count_items(lists[g]);
     i = 0;
     while (i < n) (
-      i == n - 1 ? strcat(MNU, "<");
+      (last && i == n - 1) ? strcat(MNU, "<");
       flat == cur ? strcat(MNU, "!");
       get_item(ITM, lists[g], i);
       strcat(MNU, ITM);
@@ -533,6 +523,336 @@ function folder_menu(groups, lists, ngroups, cur) local(g, i, n, flat, r) (
   strcat(MNU, "Custom (choose your own notes)");
   r = gfx_showmenu(MNU);
   r - 1;
+);
+
+// ---------------------------------------------------------------------------
+// note spelling and chord naming (ported from Harmony.jsfx)
+// ---------------------------------------------------------------------------
+NN_LET = 30000;  NN_ACCI = 30016;  NN_CAND = 30032;  NN_NAT = 30072;
+NN_RL = 30090;   NN_RA = 30105;    NN_TL = 30120;    NN_TA = 30135;
+NN_CH = 30150;   NN_OFF = 30160;   NN_SC = 30170;    NN_BEST = 30180;
+NN_CC = 30190;   NN_PCS = 30200;   NN_CS = 30210;    NN_CF = 30220;   NN_CA = 30230;
+DEG = 30240;     GSP = 30260;      // scale degrees: relative to the key / absolute
+CN_NT = 30300;   CN_FL = 30350;    // chord being named
+LAST = 30400;    lastN = 0;        // notes of the last chord played
+nn_sig = -1;
+NN_NAT[0] = 0; NN_NAT[1] = 2; NN_NAT[2] = 4; NN_NAT[3] = 5; NN_NAT[4] = 7; NN_NAT[5] = 9; NN_NAT[6] = 11;
+i = 0; loop(36, NN_CAND[i] = -1; i += 1;);
+NN_CAND[0]  = 0; NN_CAND[1]  = 6; NN_CAND[2]  = 1;   // C   B#  Dbb
+NN_CAND[3]  = 0; NN_CAND[4]  = 1;                    // C#  Db
+NN_CAND[6]  = 1; NN_CAND[7]  = 0; NN_CAND[8]  = 2;   // D   C## Ebb
+NN_CAND[9]  = 1; NN_CAND[10] = 2;                    // D#  Eb
+NN_CAND[12] = 2; NN_CAND[13] = 1; NN_CAND[14] = 3;   // E   D## Fb
+NN_CAND[15] = 3; NN_CAND[16] = 2; NN_CAND[17] = 4;   // F   E#  Gbb
+NN_CAND[18] = 3; NN_CAND[19] = 4;                    // F#  Gb
+NN_CAND[21] = 4; NN_CAND[22] = 3; NN_CAND[23] = 5;   // G   F## Abb
+NN_CAND[24] = 4; NN_CAND[25] = 5;                    // G#  Ab
+NN_CAND[27] = 5; NN_CAND[28] = 4; NN_CAND[29] = 6;   // A   G## Bbb
+NN_CAND[30] = 5; NN_CAND[31] = 6;                    // A#  Bb
+NN_CAND[33] = 6; NN_CAND[34] = 5; NN_CAND[35] = 0;   // B   A## Cb
+
+function pmod(x, m) ( x - m*floor(x/m); );
+function bitv(m, b) ( floor(m / (2^b)) & 1; );
+
+// accidental of `letter` needed to reach pitch class pc, in -6..5
+function nn_accof(pc, letter) ( pmod(pc - NN_NAT[letter] + 6, 12) - 6; );
+
+// scoring of one spelled note (same idea as scoreConfiguration)
+// pref: 0 = Auto (fewest accidentals; ties go to the direction nn_bias of the original scale, else sharps), 1 = Sharps, 2 = Flats
+function nn_score(acc, pref) (
+  pref == 1 ? ( acc == 0 ? 5 : acc == 1 ? 10 : acc == -1 ? -10 : -1000; ) :
+  pref == 2 ? ( acc == 0 ? 5 : acc == -1 ? 10 : acc == 1 ? -10 : -1000; ) :
+              ( acc == 0 ? 5 : acc == 1 ? (nn_bias == 0 ? -10 : -9) : acc == -1 ? (nn_bias == 0 ? -9 : -10) : -1000; );
+);
+
+// standard algorithm for one pitch class: natural first, then the preferred accidental
+function nn_fallback(pc, sharps, outL, outA) local(j, l, a, r, br, bl) (
+  br = 99; bl = 0; j = 0;
+  loop(3,
+    l = NN_CAND[pc * 3 + j];
+    l >= 0 ? (
+      a = nn_accof(pc, l);
+      r = a == 0 ? 0 : (a == (sharps ? 1 : -1) ? 1 : 5);
+      r < br ? ( br = r; bl = l; );
+    );
+    j += 1;
+  );
+  outL[pc] = bl; outA[pc] = nn_accof(pc, bl);
+);
+
+// Finds the best spelling of n scale degrees (n <= 7) where the letters ascend strictly
+// (cyclically, starting from the first degree's letter). For n = 7 this means seven
+// consecutive letters, exactly like findConsecutiveConfiguration. Iterative DFS (no recursion in EEL2).
+// Reads NN_PCS / NN_CC, writes the best candidate index per degree into NN_BEST.
+// Returns 1 if a spelling without double accidentals (and without a mixed-direction renaming of naturals) exists.
+function nn_search(n, pref) local(d, l, l0, pc, off, ok, found, best, i, acc) (
+  found = 0; best = -1000000000; l0 = 0; off = 0; ok = 0;
+  d = 0; NN_CH[0] = 0;
+  while (d >= 0) (
+    NN_CH[d] >= NN_CC[d] ? (
+      d -= 1;
+      d >= 0 ? ( NN_CH[d] += 1; );
+    ) : (
+      pc = NN_PCS[d];
+      l = NN_CAND[pc * 3 + NN_CH[d]];
+      d == 0 ? ( l0 = l; off = 0; ok = 1; ) : ( off = pmod(l - l0, 7); ok = off > NN_OFF[d - 1]; );
+      ok ? (
+        NN_OFF[d] = off;
+        acc = nn_accof(pc, l);
+        NN_SC[d] = (d > 0 ? NN_SC[d - 1] : 0) + nn_score(acc, pref);
+        // Auto: on equal accidental counts keep the plain name of a white-key root (F locrian, not E# locrian)
+        (d == 0 && pref == 0 && NN_CH[0] == 0 && bitv(2741, pc)) ? ( NN_SC[0] += 8; );
+        // running counts: sharps, flats, and white-key pitches that would be spelled with an accidental
+        NN_CS[d] = (d > 0 ? NN_CS[d - 1] : 0) + (acc > 0);
+        NN_CF[d] = (d > 0 ? NN_CF[d - 1] : 0) + (acc < 0);
+        NN_CA[d] = (d > 0 ? NN_CA[d - 1] : 0) + ((acc != 0 && bitv(2741, pc)) ? 1 : 0);
+        d == n - 1 ? (
+          // A spelling that renames a natural (E#, Fb, B#, Cb) is only accepted when all its accidentals point
+          // the same way (a real key signature, e.g. F# major). Mixed sharps + flats with an altered natural means
+          // the scale is not diatonic: letters would only be made unique by altering naturals, so it is rejected
+          // and the standard spelling (naturals stay natural) is used instead.
+          (NN_SC[d] > best && (NN_CA[d] == 0 || NN_CS[d] == 0 || NN_CF[d] == 0)) ? ( best = NN_SC[d]; found = 1; i = 0; loop(n, NN_BEST[i] = NN_CH[i]; i += 1;); );
+          NN_CH[d] += 1;
+        ) : ( d += 1; NN_CH[d] = 0; );
+      ) : ( NN_CH[d] += 1; );
+    );
+  );
+  (found && best > -500) ? 1 : 0;     // a double accidental costs -1000, so best <= -500 means one was needed
+);
+
+// Spells all 12 pitch classes of the live scale transposed by d semitones (d = 0: the live scale).
+// Results go to outL / outA (letter index and accidental per pitch class), so the live spelling
+// (NN_LET / NN_ACCI) is never overwritten while the GUI thread may be reading it.
+// Spells the scale nn_sp / nn_pm (the live scale, or the reflected one while Chord Negative is on).
+// Call after A_SC / sc_n / scale_pcm are up to date.
+function nn_spell(d, outL, outA) local(i, pc, l, a, found, sharps, nsh, nfl, tonic, pref) (
+  pref = floor(nn_pref + 0.5);
+  found = 0;
+  sc_n == 7 ? (      // only heptatonic scales have a "one letter per degree" spelling
+    i = 0;
+    loop(sc_n,
+      pc = pmod(nn_sp[i] + d, 12);
+      NN_PCS[i] = pc;
+      NN_CC[i] = NN_CAND[pc * 3 + 2] >= 0 ? 3 : 2;
+      i += 1;
+    );
+    found = nn_search(sc_n, pref);
+  );
+  nsh = 0; nfl = 0;
+  found ? (
+    i = 0;
+    loop(sc_n,
+      pc = NN_PCS[i]; l = NN_CAND[pc * 3 + NN_BEST[i]];
+      a = nn_accof(pc, l);
+      outL[pc] = l; outA[pc] = a;
+      a > 0 ? ( nsh += 1; );
+      a < 0 ? ( nfl += 1; );
+      i += 1;
+    );
+  );
+  nn_dir = nsh > nfl ? 1 : nfl > nsh ? 0 : -1;   // direction of the accidentals of this spelling (-1 = none / mixed)
+  // direction used for pitch classes the scale does not spell (chord notes outside the scale,
+  // scales that cannot be spelled with distinct letters)
+  tonic = sc_n > 0 ? pmod(nn_sp[0] + d, 12) : 0;
+  // minor-type scale (minor third, no major third): judge the key by its relative major (C minor -> Eb -> flats)
+  (sc_n > 0 && bitv(nn_pm, pmod(tonic + 3 - d, 12)) && bitv(nn_pm, pmod(tonic + 4 - d, 12)) == 0) ? ( tonic = pmod(tonic + 3, 12); );
+  sharps = pref == 1 ? 1 : pref == 2 ? 0 :
+           nsh > nfl ? 1 : nfl > nsh ? 0 :
+           nn_bias >= 0 ? nn_bias :
+           (tonic == 1 || tonic == 3 || tonic == 5 || tonic == 8 || tonic == 10) ? 0 : 1;
+  i = 0;
+  loop(12,
+    (found && bitv(nn_pm, pmod(i - d, 12))) ? 0 : nn_fallback(i, sharps, outL, outA);
+    i += 1;
+  );
+);
+
+// printable names: spelled letter + accidental (ASCII)
+function nn_name(pc, dst) local(a) (
+  a = NN_ACCI[pc];
+  strcpy_substr(dst, "CDEFGAB", NN_LET[pc], 1);
+  strcat(dst, a == 1 ? "#" : a == 2 ? "##" : a == -1 ? "b" : a == -2 ? "bb" : "");
+);
+// name of a root value from the precomputed table (valid immediately, independent of the live spelling)
+function nn_rname(pc, dst) local(a) (
+  a = NN_RA[pc];
+  strcpy_substr(dst, "CDEFGAB", NN_RL[pc], 1);
+  strcat(dst, a == 1 ? "#" : a == 2 ? "##" : a == -1 ? "b" : a == -2 ? "bb" : "");
+);
+// with octave: the octave belongs to the letter (B#3 = MIDI 60, Cb4 = MIDI 59)
+function nn_name_oct(n, dst) local(pc) (
+  pc = pmod(n, 12);
+  nn_name(pc, dst);
+  sprintf(#nn_o, "%d", floor((n - NN_ACCI[pc]) / 12) - 1);
+  strcat(dst, #nn_o);
+);
+
+function cn_lab(k, h7, hi, dst) (
+  k == 1 ? strcat(dst, (h7 || hi) ? "b9" : "b2") :
+  k == 2 ? strcat(dst, (h7 || hi) ? "9" : "2") :
+  k == 3 ? strcat(dst, "#9") :
+  k == 4 ? strcat(dst, "3") :
+  k == 5 ? strcat(dst, (h7 || hi) ? "11" : "4") :
+  k == 6 ? strcat(dst, (h7 || hi) ? "#11" : "#4") :
+  k == 7 ? strcat(dst, "5") :
+  k == 8 ? strcat(dst, (h7 || hi) ? "b13" : "b6") :
+  k == 9 ? strcat(dst, (h7 || hi) ? "13" : "6") :
+  k == 10 ? strcat(dst, "7") : strcat(dst, "maj7");
+);
+
+// P = pitch classes relative to the candidate root (bit 0 = root), E = those of them that sit an octave or more above the root note.
+// Builds the name into dst and returns its penalty (lower = more natural reading).
+function cn_eval(P, E, rpc, bpc, dst) local(pen, used, rem, third, qk, post, sev, six, top, omit3, omit5, flb5, h7, k, nl, e9, e11, e13, rich) (
+  pen = 0; used = 1; qk = 0; post = 0; sev = 0; six = 0; top = 0; omit3 = 0; omit5 = 0; flb5 = 0;
+  nn_name(rpc, dst);
+  P == 1 ? ( 0; ) : (
+    // --- third and fifth: quality (qk 0 major, 1 min, 2 dim, 3 aug, 4 maj, 5 power) and suspension (post 1 sus4, 2 sus2)
+    third = bitv(P, 4) ? 1 : bitv(P, 3) ? 2 : 0;
+    third == 1 ? ( used |= 16; ) : third == 2 ? ( used |= 8; );
+    third == 1 ? (
+      bitv(P, 7) ? ( used |= 128; ) :
+      bitv(P, 8) ? ( qk = 3; used |= 256; pen += 0.6; ) :
+      bitv(P, 6) ? ( flb5 = 1; used |= 64; pen += 0.3; ) :
+                   ( omit5 = 1; pen += 1; );
+    ) : third == 2 ? (
+      qk = 1;
+      bitv(P, 7) ? ( used |= 128; ) :
+      bitv(P, 6) ? ( qk = 2; used |= 64; pen += 0.3; ) :
+                   ( omit5 = 1; pen += 1; );
+    ) : (
+      bitv(P, 5) ? ( post = 1; used |= 32; ) : bitv(P, 2) ? ( post = 2; used |= 4; );
+      bitv(P, 7) ? ( used |= 128; ) : bitv(P, 6) ? ( flb5 = 1; used |= 64; pen += 0.3; ) : ( omit5 = 1; pen += 1.5; );
+      post > 0 ? ( pen += 0.6; ) : ( omit3 = 1; );
+    );
+    // --- seventh (sev 1 minor/dominant, 2 major, 3 diminished)
+    (qk == 2 && bitv(P, 9) && !bitv(P, 10) && !bitv(P, 11)) ? ( sev = 3; used |= 512; ) :
+    bitv(P, 11) ? ( sev = 2; used |= 2048; ) :
+    bitv(P, 10) ? ( sev = 1; used |= 1024; );
+    h7 = sev > 0;
+    ((qk == 2 || qk == 3) && sev == 2) ? ( pen += 0.5; );
+    omit3 ? ( pen += h7 ? 1.5 : 3; );
+    (qk == 2 && sev == 1) ? ( qk = 1; post = 3; );                       // min7b5
+    flb5 ? ( sev > 0 ? ( post = 3; ) : ( third == 1 ? ( qk = 4; ); post = 4; ); );         // 7b5 / maj(b5)
+    (third == 0 && post == 0 && sev == 0 && omit5 == 0) ? ( qk = 5; omit3 = 0; pen -= 2; );   // root + fifth: power chord
+    // --- stacked extension shorthand: 9 / 11 / 13 replace the 7 (not on dim7 / b5 chords)
+    rem = P - (P & used);
+    (h7 && qk != 2 && sev != 3 && post != 3 && post != 4) ? (
+      e9 = bitv(rem, 2); e11 = bitv(rem, 5); e13 = bitv(rem, 9);
+      e13 ? ( top = 13; used |= 512 | (e9 ? 4 : 0) | (e11 ? 32 : 0); pen += 0.4; ) :
+      (e9 && e11) ? ( top = 11; used |= 4 | 32; pen += 0.3; ) :
+      e9 ? ( top = 9; used |= 4; pen += 0.1; );
+    );
+    // --- no 7th: a natural 6th (and 9th) is a 6 / 6/9 chord
+    (!h7 && third != 0 && post == 0 && (qk == 0 || qk == 1) && bitv(P, 9)) ? (
+      six = bitv(P, 2) ? 2 : 1; used |= 512; six == 2 ? ( used |= 4; );
+    );
+    rem = P - (P & used);
+    // --- what is left over
+    strcpy(#cn_x, ""); nl = 0; k = 1;
+    loop(11,
+      bitv(rem, k) ? (
+        nl > 0 ? strcat(#cn_x, ",");
+        cn_lab(k, h7, bitv(E, k), #cn_x);
+        nl += 1;
+        pen += (k == 2 || k == 5 || k == 9) ? 0.3 : 0.7;
+      );
+      k += 1;
+    );
+    (third == 1 && omit5 && sev == 0 && six == 0 && nl == 0) ? ( qk = 4; );   // "Cmaj (omit 5)"
+    // --- assemble
+    qk == 1 ? strcat(dst, "min") : qk == 2 ? strcat(dst, "dim") : qk == 3 ? strcat(dst, "aug") : qk == 4 ? strcat(dst, "maj") : qk == 5 ? strcat(dst, "5");
+    six == 1 ? strcat(dst, "6") : six == 2 ? strcat(dst, "6/9");
+    sev == 3 ? strcat(dst, "7") : sev > 0 ? (
+      (sev == 2 && qk != 0) ? strcat(dst, "/");
+      sev == 2 ? strcat(dst, "maj");
+      strcat(dst, top == 13 ? "13" : top == 11 ? "11" : top == 9 ? "9" : "7");
+    );
+    post == 1 ? strcat(dst, "sus4") : post == 2 ? strcat(dst, "sus2") : post == 3 ? strcat(dst, "b5") : post == 4 ? strcat(dst, "(b5)");
+    nl > 0 ? ( h7 ? ( strcat(dst, "("); strcat(dst, #cn_x); strcat(dst, ")"); ) : ( strcat(dst, " add"); strcat(dst, #cn_x); ); );
+    bpc != rpc ? ( nn_name(bpc, #cn_b); strcat(dst, "/"); strcat(dst, #cn_b); pen += 0.9; );
+    rich = top > 0 || nl > 0;
+    (omit3 && omit5) ? strcat(dst, " (omit 3,5)") :
+    omit3 ? strcat(dst, " (omit 3)") :
+    (omit5 && (!rich || third == 0)) ? strcat(dst, " (omit 5)");
+  );
+  pen;
+);
+
+// nt = sorted, distinct MIDI notes. dst = chord name, ivs = intervals from the chosen root ("0 4 7 11 14").
+function cn_analyze(nt, n, dst, ivs) local(i, j, k, pc, bpc, first, P, E, iv, pen, best, bi) (
+  strcpy(dst, ""); strcpy(ivs, "");
+  n > 0 ? (
+    bpc = pmod(nt[0], 12);
+    best = 1000000; bi = 0;
+    i = 0;
+    loop(n,
+      pc = pmod(nt[i], 12);
+      first = 1; j = 0; loop(i, pmod(nt[j], 12) == pc ? ( first = 0; ); j += 1;);
+      first ? (
+        P = 1; E = 0; j = 0;
+        loop(n,
+          iv = nt[j] - nt[i];
+          while (iv < 0) ( iv += 12; );
+          while (iv >= 24) ( iv -= 12; );
+          k = pmod(iv, 12);
+          k > 0 ? ( P |= 2^k; iv >= 12 ? ( E |= 2^k; ); );
+          j += 1;
+        );
+        pen = cn_eval(P, E, pc, bpc, #cn_t);
+        pen < best ? ( best = pen; bi = i; strcpy(dst, #cn_t); );
+      );
+      i += 1;
+    );
+    i = 0; loop(24, CN_FL[i] = 0; i += 1;);
+    i = 0;
+    loop(n,
+      iv = nt[i] - nt[bi];
+      while (iv < 0) ( iv += 12; );
+      while (iv >= 24) ( iv -= 12; );
+      iv == 12 ? ( iv = 0; );
+      CN_FL[iv] = 1;
+      i += 1;
+    );
+    i = 0;
+    loop(24, CN_FL[i] ? ( strlen(ivs) > 0 ? strcat(ivs, " "); sprintf(#cn_n, "%d", i); strcat(ivs, #cn_n); ); i += 1;);
+  );
+);
+
+
+// spell the current scale as if the key were r
+function spell_root(r, pm, outL, outA) local(i) (
+  i = 0; loop(sc_n, GSP[i] = pmod(r + DEG[i], 12); i += 1;);
+  nn_pm = 0; i = 0; loop(sc_n, nn_pm |= 2^GSP[i]; i += 1;);
+  nn_sp = GSP;
+  nn_bias = -1; nn_spell(0, outL, outA);
+  nn_bias = nn_dir; nn_spell(0, outL, outA);
+);
+
+// recompute the spelling only when the key, scale or preference changes
+function spell_update() local(m, root, sig, i, r) (
+  root = slider(1);
+  m = scale_mask();
+  nn_pref = floor(slider(S_ACC) + 0.5);
+  sig = m + 4096 * root + 65536 * nn_pref;
+  sig != nn_sig ? (
+    nn_sig = sig;
+    sc_n = 0; i = 0; loop(12, bitv(m, i) ? ( DEG[sc_n] = i; sc_n += 1; ); i += 1;);
+    sc_n == 0 ? ( DEG[0] = 0; sc_n = 1; );
+    r = 0;
+    loop(12,
+      spell_root(r, m, NN_TL, NN_TA);
+      NN_RL[r] = NN_TL[r]; NN_RA[r] = NN_TA[r];
+      r += 1;
+    );
+    spell_root(root, m, NN_LET, NN_ACCI);
+  );
+);
+
+// first library scale with exactly these notes, or -1
+function lib_find(m) local(i, r) (
+  r = -1; i = 0;
+  loop(NSC, (r < 0 && LS[i] == m) ? ( r = i; ); i += 1;);
+  r;
 );
 
 // ----- drawing helpers (design units, scaled to the window) -----
@@ -573,6 +893,68 @@ function toggle(x, y, w, h, n, label) (
   button(x, y, w, h, label, slider(n) >= 0.5) ? set_param(n, slider(n) >= 0.5 ? 0 : 1);
 );
 
+// names detected from the notes of a custom scale / shape
+function custom_scale_title() local(i, m, first, f, g) (
+  first = DEG[0];
+  m = 0; i = 0; loop(sc_n, m |= 2^pmod(DEG[i] - first, 12); i += 1;);
+  f = scale_mask() > 0 ? lib_find(m) : -1;
+  f >= 0 ? (
+    g = NSG - 1;
+    while (GSS[g] > f) ( g -= 1; );
+    strcpy(ITM, "");
+    nn_name(pmod(slider(1) + first, 12), ITM);
+    strcat(ITM, " ");
+    get_item(#libname, SNM[g], f - GSS[g]);
+    strcat(ITM, #libname);
+    strcpy(FLD, "Custom. Click the keys below to change notes");
+  ) : (
+    strcpy(ITM, "Custom scale");
+    strcpy(FLD, "Not in the library. Click the keys below to change notes");
+  );
+);
+
+function custom_shape_title() local(i, n, m, root) (
+  m = shape_mask(); root = slider(1);
+  n = 0; i = 0; loop(12, bitv(m, i) ? ( CN_NT[n] = 60 + root + i; n += 1; ); i += 1;);
+  n > 1 ? (
+    cn_analyze(CN_NT, n, ITM, #civ);
+    strcpy(FLD, "Custom. Click the keys below to change notes");
+  ) : (
+    strcpy(ITM, "Custom shape");
+    strcpy(FLD, "Click the keys below to choose notes");
+  );
+);
+
+// name and spelled notes of the last chord played
+function readout(y) local(i, j, n, cnt, p, dup) (
+  n = lastN;
+  n > 0 ? (
+    // sorted, distinct copy for the chord namer
+    cnt = 0; i = 0;
+    loop(n,
+      p = LAST[i];
+      dup = 0; j = 0; loop(cnt, CN_NT[j] == p ? dup = 1; j += 1;);
+      !dup ? (
+        j = cnt;
+        while (j > 0 && CN_NT[j - 1] > p) ( CN_NT[j] = CN_NT[j - 1]; j -= 1; );
+        CN_NT[j] = p; cnt += 1;
+      );
+      i += 1;
+    );
+    cn_analyze(CN_NT, cnt, #cname, #civ);
+    font(22); text(18, y, 524, 26, #cname, 0, C_TEXT);
+    strcpy(#cnotes, ""); i = 0;
+    loop(n,
+      nn_name_oct(LAST[i], ITM);
+      strcat(#cnotes, ITM); strcat(#cnotes, "  ");
+      i += 1;
+    );
+    font(14); text(18, y + 28, 524, 20, #cnotes, 0, C_MUTED);
+  ) : (
+    font(14); text(18, y, 524, 26, "Play a note to hear a chord", 0, C_MUTED);
+  );
+);
+
 // folder picker with previous / next arrows
 function picker(y, is_shape) local(g, cur, total, r, ng) (
   cur = is_shape ? cur_shape() : cur_scale();
@@ -581,10 +963,17 @@ function picker(y, is_shape) local(g, cur, total, r, ng) (
   g = floor(slider(is_shape ? CGRP : 2) + 0.5);
   g < ng ? (
     strcpy(FLD, is_shape ? HGN[g] : SGN[g]);
-    get_item(ITM, is_shape ? HNM[g] : SNM[g], slider((is_shape ? HB : SB) + g));
+    strcpy(ITM, "");
+    is_shape ? (
+      get_item(ITM, HNM[g], slider(HB + g));
+    ) : (
+      nn_name(slider(1), ITM);
+      strcat(ITM, " ");
+      get_item(#libname, SNM[g], slider(SB + g));
+      strcat(ITM, #libname);
+    );
   ) : (
-    strcpy(FLD, "Click the keys below to choose notes");
-    strcpy(ITM, "Custom");
+    is_shape ? custom_shape_title() : custom_scale_title();
   );
 
   box(54, y, 452, 46, over(54, y, 452, 46) ? C_HOVER : C_CTRL);
@@ -623,8 +1012,7 @@ function key_cell(x, y, w, h, pc, black, mask, lit) local(bit, on, n) (
   on = (mask & pow(2, bit)) != 0;
   box(x, y, w, h, on ? lit : (black ? C_BLACK : C_WHITE));
   on ? (
-    strcpy(ITM, "");
-    pc_name(ITM, pc);
+    nn_name(pc, ITM);
     font(12);
     text(x, y + h - 18, w, 16, ITM, 1, C_INK);
   );
@@ -673,9 +1061,8 @@ function drag_bar(y, n, lo, hi, label, is_note) local(v, f) (
   box(184, y, 358 * f, 22, C_FILL);
   font(13);
   text(18, y, 160, 22, label, 0, C_MUTED);
-  strcpy(ITM, "");
   is_note ? (
-    note_name(ITM, slider(n));
+    nn_name_oct(slider(n), ITM);
   ) : (
     sprintf(ITM, "%d%%", slider(n));
   );
@@ -711,8 +1098,8 @@ while (midirecv(offs, m1, m2, m3)) (
   );
 );
 
-@gfx 560 530
-S = min(gfx_w / 560, gfx_h / 530);
+@gfx 560 564
+S = min(gfx_w / 560, gfx_h / 564);
 ox = max(0, (gfx_w - 560 * S) / 2);
 down = mouse_cap & 1;
 click = down && !lmb;
@@ -721,19 +1108,26 @@ lmb = down;
 
 col(C_BG);
 gfx_rect(0, 0, gfx_w, gfx_h, 1);
+spell_update();
 
 // ----- key -----
 font(14); text(18, 14, 40, 28, "Key", 0, C_MUTED);
 i = 0;
 while (i < 12) (
-  strcpy(#keyname, "");
-  pc_name(#keyname, i);
+  nn_rname(i, #keyname);
   button(62 + i * 40, 14, 38, 28, #keyname, slider(1) == i) ? set_param(1, i);
   i += 1;
 );
 
+// ----- accidentals -----
+font(13); text(262, 48, 90, 22, "Accidentals", 0, C_MUTED);
+button(352, 48, 60, 22, "Auto", slider(S_ACC) == 0) ? set_param(S_ACC, 0);
+button(415, 48, 62, 22, "Sharps", slider(S_ACC) == 1) ? set_param(S_ACC, 1);
+button(480, 48, 62, 22, "Flats", slider(S_ACC) == 2) ? set_param(S_ACC, 2);
+spell_update();
+
 // ----- scale -----
-font(14); text(18, 54, 200, 18, "Scale", 0, C_SCALE);
+font(14); text(18, 52, 200, 18, "Scale", 0, C_SCALE);
 picker(76, 0);
 keyboard(128, scale_mask(), C_SCALE, slider(2) >= NSG, CSB);
 
@@ -756,9 +1150,4 @@ drag_bar(454, S_LO, 0, 127, "Harmonize from note", 1);
 drag_bar(480, S_HI, 0, 127, "Harmonize up to note", 1);
 
 // ----- readout -----
-font(14);
-strlen(#chordstr) > 0 ? (
-  text(18, 506, 524, 20, #chordstr, 0, C_TEXT);
-) : (
-  text(18, 506, 524, 20, "Play a note to hear a chord", 0, C_MUTED);
-);
+readout(508);
