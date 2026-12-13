@@ -16,9 +16,9 @@
       </version>
     </reapack>
     <reapack name="Harmony.jsfx" type="effect" desc="Harmony (scale/chord MIDI processor)">
-      <version name="1.13" author="sivabenepoivediamo" time="2026-11-22T08:05:58Z">
-        <changelog><![CDATA[feat: chord names]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/a90b949ef3a2e059119344cd9713773056d0cfd7/Harmony.jsfx</source>
+      <version name="1.14" author="sivabenepoivediamo" time="2026-12-13T11:11:12Z">
+        <changelog><![CDATA[fix: negative scale and chord transform now work regardless of root]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/53aa20fad757869dcbcbc6dac952cc5ee7a72707/Harmony.jsfx</source>
       </version>
     </reapack>
   </category>
