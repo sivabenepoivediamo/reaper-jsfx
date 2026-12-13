@@ -1,5 +1,6 @@
 desc:Maestro FZ-1 Fuzz-Tone
 tags:distortion fuzz
+author:Davide Fumai
 version:1.0
 
 slider1:60<0,100,0.1>Fuzz
