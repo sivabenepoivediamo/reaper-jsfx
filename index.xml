@@ -2,17 +2,17 @@
 <index version="1" name="sivabenepoivediamo">
   <category name="Audio">
     <reapack name="ADT Double Tracker.jsfx" type="effect" desc="ADT Double Tracker">
-      <version name="1.1" author="sivabenepoivediamo" time="2026-11-09T01:58:05Z">
-        <changelog><![CDATA[new; ADT Double Tracker]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/80307123c240e6c26a0b08893cbe59395220b5d5/ADT%20Double%20Tracker.jsfx</source>
+      <version name="1.3" author="sivabenepoivediamo" time="2026-12-13T11:33:49Z">
+        <changelog><![CDATA[author formatting]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/dfaadba502ee194cca99d3163fd72972dde9bd56/ADT%20Double%20Tracker.jsfx</source>
       </version>
     </reapack>
   </category>
   <category name="MIDI">
     <reapack name="Block Chords.jsfx" type="effect" desc="Block Chords">
-      <version name="1.1" author="sivabenepoivediamo" time="2026-10-18T21:54:47Z">
-        <changelog><![CDATA[rename]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/f6a00ec1b22aedef7f2517ac79782f4013edf14d/Block%20Chords.jsfx</source>
+      <version name="1.2" author="sivabenepoivediamo" time="2026-12-13T11:33:15Z">
+        <changelog><![CDATA[author, interface]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/940a69a18c53fa4555882cca2ae61b73b067e1ef/Block%20Chords.jsfx</source>
       </version>
     </reapack>
     <reapack name="Harmony.jsfx" type="effect" desc="Harmony (scale/chord MIDI processor)">
@@ -24,21 +24,21 @@
   </category>
   <category name="Pedals">
     <reapack name="Boss CE-1 Chorus Ensemble.jsfx" type="effect" desc="Boss CE-1 Chorus Ensemble">
-      <version name="1.2" author="sivabenepoivediamo" time="2026-10-22T08:33:22Z">
-        <changelog><![CDATA[feat: LFO shape slider]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/5b50334d9f894bf1f990c7ca32750416f6bf8eb1/Boss%20CE-1%20Chorus%20Ensemble.jsfx</source>
+      <version name="1.3" author="sivabenepoivediamo" time="2026-12-13T11:34:12Z">
+        <changelog><![CDATA[author]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/23646b86cf9cce37ca711e1e931a539e95c0761e/Boss%20CE-1%20Chorus%20Ensemble.jsfx</source>
       </version>
     </reapack>
     <reapack name="Dallas Arbiter Rangemaster Treble Booster.jsfx" type="effect" desc="Dallas Arbiter Rangemaster Treble Booster">
-      <version name="1.1" author="sivabenepoivediamo" time="2026-10-21T00:20:05Z">
-        <changelog><![CDATA[new jsfx]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/306c4889a7e6e7ec437c9cb0d8b5fcdcf8b6b649/Dallas%20Arbiter%20Rangemaster%20Treble%20Booster.jsfx</source>
+      <version name="1.2" author="sivabenepoivediamo" time="2026-12-13T11:34:28Z">
+        <changelog><![CDATA[author]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/290cd8814133ca164a478b73cc83cf46ead5d9f0/Dallas%20Arbiter%20Rangemaster%20Treble%20Booster.jsfx</source>
       </version>
     </reapack>
     <reapack name="Maestro FZ-1 Fuzz Tone.jsfx" type="effect" desc="Maestro FZ-1 Fuzz-Tone">
-      <version name="1.2" author="sivabenepoivediamo" time="2026-10-19T14:18:31Z">
-        <changelog><![CDATA[fix: renamed slider]]></changelog>
-        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/3f3185352f343833d4143397ef36de90d6dae349/Maestro%20FZ-1%20Fuzz%20Tone.jsfx</source>
+      <version name="1.3" author="sivabenepoivediamo" time="2026-12-13T11:34:42Z">
+        <changelog><![CDATA[author]]></changelog>
+        <source>https://raw.githubusercontent.com/sivabenepoivediamo/reaper-jsfx/aee2df0c6f3653e9e1dfa0bf2494bfd6644974e6/Maestro%20FZ-1%20Fuzz%20Tone.jsfx</source>
       </version>
     </reapack>
   </category>
