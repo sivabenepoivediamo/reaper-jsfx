@@ -97,6 +97,7 @@ A_FLT = 13400;  // GUI: filtered scale list (512)
 G_TMP = 14000;  // GUI scratch (never used by the audio thread)
 LIST_MAX = 64;
 // note naming (letters are indexed 0..6 = C D E F G A B)
+NN_BS = 16000;   // baseline (untransformed) scale, used to keep its sharp / flat direction (64)
 NN_LET = 15000;   // spelled letter for each pitch class (live scale)
 NN_ACCI = 15016;  // accidental per pitch class: -2 bb, -1 b, 0 natural, +1 #, +2 ##
 NN_CAND = 15032;  // 12 x 3 candidate letters per pitch class (-1 = none)
@@ -136,7 +137,7 @@ NN_CAND[27] = 5; NN_CAND[28] = 4; NN_CAND[29] = 6;   // A   G## Bbb
 NN_CAND[30] = 5; NN_CAND[31] = 6;                    // A#  Bb
 NN_CAND[33] = 6; NN_CAND[34] = 5; NN_CAND[35] = 0;   // B   A## Cb
 
-stk_n = 0; snd_n = 0; snd_ch = 0; vl_n = 0;
+stk_n = 0; snd_n = 0; snd_ch = 0; vl_n = 0; nn_sp = A_SC; nn_pm = 0; eff_pcm = 0; nn_bias = -1; nn_dir = -1;
 sc_n = 0; bn = 0; cm_n = 0; ch_cnt = 0;
 auto_mod_t = -1; auto_base_rot = 0; auto_base_shift = 0; last_N = -1;
 ref_adapt = 1; ref_other = 1;   // Distance From remembered separately: Adapt defaults to Current
@@ -671,10 +672,17 @@ function pos_mirror(p, n) local(i, s0, sl) (
     copy_arr(p, A_TMP, n);
   );
 );
-function pos_negative(p, n, root) local(i, axis, pc) (
-  axis = pmod(root*2 + 7, 12);   // 7 = best fifth step in 12-EDO
-  i = 0; loop(n, pc = pmod(p[i], 12); p[i] = p[i] - pc + pmod(axis - pc, 12); i += 1;);
-  sort_asc(p, n);
+// Mirrors every pitch class around the axis between the root and its fifth (x -> 2*root + 7 - x) and re-places the
+// result in the 12-semitone window that starts at the scale's lowest note, so the scale keeps its octave span
+// whatever the root, mode or degree (the old version kept each note's own octave, so e.g. D major's C# at 13 was
+// pushed out to 22).
+function pos_negative(p, n, root) local(i, axis, lo, pc) (
+  n >= 1 ? (
+    axis = pmod(root*2 + 7, 12);   // 7 = best fifth step in 12-EDO
+    lo = p[0]; i = 1; loop(n - 1, p[i] < lo ? ( lo = p[i]; ); i += 1;);
+    i = 0; loop(n, pc = pmod(axis - p[i], 12); p[i] = lo + pmod(pc - lo, 12); i += 1;);
+    sort_asc(p, n);
+  );
 );
 
 // ---------------- scale sources ----------------
@@ -1018,11 +1026,11 @@ function rebuild_chord() local(n) (
 function nn_accof(pc, letter) ( pmod(pc - NN_NAT[letter] + 6, 12) - 6; );
 
 // scoring of one spelled note (same idea as scoreConfiguration)
-// pref: 0 = Auto (fewest accidentals, sharps win ties), 1 = Sharps, 2 = Flats
+// pref: 0 = Auto (fewest accidentals; ties go to the direction nn_bias of the original scale, else sharps), 1 = Sharps, 2 = Flats
 function nn_score(acc, pref) (
   pref == 1 ? ( acc == 0 ? 5 : acc == 1 ? 10 : acc == -1 ? -10 : -1000; ) :
   pref == 2 ? ( acc == 0 ? 5 : acc == -1 ? 10 : acc == 1 ? -10 : -1000; ) :
-              ( acc == 0 ? 5 : acc == 1 ? -9 : acc == -1 ? -10 : -1000; );
+              ( acc == 0 ? 5 : acc == 1 ? (nn_bias == 0 ? -10 : -9) : acc == -1 ? (nn_bias == 0 ? -9 : -10) : -1000; );
 );
 
 // standard algorithm for one pitch class: natural first, then the preferred accidental
@@ -1083,6 +1091,7 @@ function nn_search(n, pref) local(d, l, l0, pc, off, ok, found, best, i, acc) (
 // Spells all 12 pitch classes of the live scale transposed by d semitones (d = 0: the live scale).
 // Results go to outL / outA (letter index and accidental per pitch class), so the live spelling
 // (NN_LET / NN_ACCI) is never overwritten while the GUI thread may be reading it.
+// Spells the scale nn_sp / nn_pm (the live scale, or the reflected one while Chord Negative is on).
 // Call after A_SC / sc_n / scale_pcm are up to date.
 function nn_spell(d, outL, outA) local(i, pc, l, a, found, sharps, nsh, nfl, tonic, pref) (
   pref = floor(nn_pref + 0.5);
@@ -1090,7 +1099,7 @@ function nn_spell(d, outL, outA) local(i, pc, l, a, found, sharps, nsh, nfl, ton
   sc_n == 7 ? (      // only heptatonic scales have a "one letter per degree" spelling
     i = 0;
     loop(sc_n,
-      pc = pmod(A_SC[i] + d, 12);
+      pc = pmod(nn_sp[i] + d, 12);
       NN_PCS[i] = pc;
       NN_CC[i] = NN_CAND[pc * 3 + 2] >= 0 ? 3 : 2;
       i += 1;
@@ -1109,17 +1118,19 @@ function nn_spell(d, outL, outA) local(i, pc, l, a, found, sharps, nsh, nfl, ton
       i += 1;
     );
   );
+  nn_dir = nsh > nfl ? 1 : nfl > nsh ? 0 : -1;   // direction of the accidentals of this spelling (-1 = none / mixed)
   // direction used for pitch classes the scale does not spell (chord notes outside the scale,
   // scales that cannot be spelled with distinct letters)
-  tonic = sc_n > 0 ? pmod(A_SC[0] + d, 12) : 0;
+  tonic = sc_n > 0 ? pmod(nn_sp[0] + d, 12) : 0;
   // minor-type scale (minor third, no major third): judge the key by its relative major (C minor -> Eb -> flats)
-  (sc_n > 0 && bitv(scale_pcm, pmod(tonic + 3 - d, 12)) && bitv(scale_pcm, pmod(tonic + 4 - d, 12)) == 0) ? ( tonic = pmod(tonic + 3, 12); );
+  (sc_n > 0 && bitv(nn_pm, pmod(tonic + 3 - d, 12)) && bitv(nn_pm, pmod(tonic + 4 - d, 12)) == 0) ? ( tonic = pmod(tonic + 3, 12); );
   sharps = pref == 1 ? 1 : pref == 2 ? 0 :
            nsh > nfl ? 1 : nfl > nsh ? 0 :
+           nn_bias >= 0 ? nn_bias :
            (tonic == 1 || tonic == 3 || tonic == 5 || tonic == 8 || tonic == 10) ? 0 : 1;
   i = 0;
   loop(12,
-    (found && bitv(scale_pcm, pmod(i - d, 12))) ? 0 : nn_fallback(i, sharps, outL, outA);
+    (found && bitv(nn_pm, pmod(i - d, 12))) ? 0 : nn_fallback(i, sharps, outL, outA);
     i += 1;
   );
 );
@@ -1129,20 +1140,39 @@ function nn_spell(d, outL, outA) local(i, pc, l, a, found, sharps, nsh, nfl, ton
 // r - tx_root. The table only depends on the scale's shape (not on the root), so it is recomputed only when
 // the shape / first degree / accidental preference changes. This lets the GUI show the correct flat/sharp
 // name for a root the moment it is selected, without waiting for the audio thread to rebuild.
-function nn_tables() local(i, r, rm, sig) (
+function nn_tables() local(i, r, rm, sig, c, d, brm, bpcm, bd0) (
+  // baseline = the scale before any transform (NN_BS, set by rebuild_scale). Its sharp / flat direction is kept by the
+  // transformed scale in Auto naming, so Eb major -> Negative gives Eb aeolian (flats), not D# aeolian.
+  bpcm = 0; brm = 0; i = 0;
+  loop(sc_n, c = pmod(NN_BS[i], 12); bitv(bpcm, c) ? 0 : ( bpcm += 2^c; ); i += 1;);
+  i = 0; loop(12, bitv(bpcm, i) ? ( brm += 2^pmod(i - tx_root, 12); ); i += 1;);
+  nn_sp = A_SC; nn_pm = scale_pcm;      // root-name table: always the real (Scale TX) scale
   rm = 0; i = 0;
   loop(12, bitv(scale_pcm, i) ? ( rm += 2^pmod(i - tx_root, 12); ); i += 1;);
-  sig = rm + 4096 * pmod(A_SC[0] - tx_root, 12) + 65536 * floor(nn_pref + 0.5) + 262144 * sc_n;
+  sig = rm + 4096 * pmod(A_SC[0] - tx_root, 12) + 65536 * floor(nn_pref + 0.5) + 262144 * sc_n + 4194304 * brm;
   sig != nn_sig ? (
     nn_sig = sig;
     r = 0;
     loop(12,
-      nn_spell(pmod(r - tx_root, 12), NN_TL, NN_TA);
+      d = pmod(r - tx_root, 12);
+      nn_bias = -1; nn_sp = NN_BS; nn_pm = bpcm; nn_spell(d, NN_TL, NN_TA);   // direction of the original scale at this root
+      nn_bias = nn_dir; nn_sp = A_SC; nn_pm = scale_pcm; nn_spell(d, NN_TL, NN_TA);
       NN_RL[r] = NN_TL[r]; NN_RA[r] = NN_TA[r];
       r += 1;
     );
   );
-  nn_spell(0, NN_LET, NN_ACCI);     // live spelling
+  // live spelling: with Chord Negative the chords are built from the reflected scale, so that is the scale shown / spelled
+  nn_bias = -1; nn_sp = NN_BS; nn_pm = bpcm; nn_spell(0, NN_TL, NN_TA); bd0 = nn_dir;
+  eff_pcm = 0;
+  nn_sp = A_SC; nn_pm = scale_pcm;
+  cx_neg && sc_n > 0 ? (
+    copy_arr(A_EFF, A_SC, sc_n); pos_negative(A_EFF, sc_n, tx_root);
+    i = 0; loop(sc_n, c = pmod(A_EFF[i], 12); bitv(eff_pcm, c) ? 0 : ( eff_pcm += 2^c; ); i += 1;);
+    nn_sp = A_EFF; nn_pm = eff_pcm;
+  );
+  nn_bias = bd0;
+  nn_spell(0, NN_LET, NN_ACCI);
+  nn_bias = -1; nn_sp = A_SC; nn_pm = scale_pcm;
 );
 
 // printable names: spelled letter + accidental (ASCII)
@@ -1179,6 +1209,12 @@ function shape_mask(p, n, r) local(i, b, m) (
 function pick_anchor(p, n) local(i, has) (
   has = 0; i = 0;
   tx_neg ? ( loop(n, pmod(p[i] - tx_root, 12) == 0 ? ( has = 1; ); i += 1;); );
+  has ? tx_root : p[0];
+);
+// naming root of the reflected scale (Chord Negative): the transform root when the scale has it, else its first note
+function pick_anchor_root(p, n) local(i, has) (
+  has = 0; i = 0;
+  loop(n, pmod(p[i] - tx_root, 12) == 0 ? ( has = 1; ); i += 1;);
   has ? tx_root : p[0];
 );
 function lib_cat(i) local(c, r) ( r = 0; c = 0; loop(9, (i >= M_CATS[c] && i < M_CATS[c] + M_CATN[c]) ? ( r = c; ); c += 1;); r; );
@@ -1248,13 +1284,13 @@ function adapt_apply(p, n, np, base) local(k, i, pc, sp, dist, best, minD, bestM
 // Adapt: if the adapted scale is not in the library when read from the original anchor,
 // try every degree of the adapted scale as root and take the closest library match.
 // Ties go upward (C -> C# rather than C -> B). Needs ad_anc / ad_pref / ad_sel / ad_lib set.
-function adapt_find_root() local(i, pc, m, l, up, dn, key, bk, bl, bm, br) (
+function adapt_find_root(p) local(i, pc, m, l, up, dn, key, bk, bl, bm, br) (
   ad_lib < 0 ? (
     bk = 1000000; bl = -1; bm = ad_shape; br = ad_root;
     i = 0;
     loop(sc_n,
-      pc = pmod(A_SC[i], 12);
-      m = shape_mask(A_SC, sc_n, pc);
+      pc = pmod(p[i], 12);
+      m = shape_mask(p, sc_n, pc);
       l = lib_find(m, ad_pref, ad_sel);
       l >= 0 ? (
         up = pmod(pc - ad_anc, 12); dn = pmod(ad_anc - pc, 12);
@@ -1292,7 +1328,15 @@ function rebuild_scale() local(m, i, c, ix) (
     ad_anc = pick_anchor(A_PRE, sc_n);
     ad_shape = shape_mask(adapt_act ? A_SC : A_PRE, sc_n, ad_anc); ad_lib = lib_find(ad_shape, ad_pref, ad_sel);
     ad_root = pmod(ad_anc + (auto_mod_t > 0 ? auto_mod_t : 0), 12);
-    adapt_act ? ( adapt_find_root(); );
+    adapt_act ? ( adapt_find_root(A_SC); );
+    // Chord Negative: the scale the chords come from is the reflected one, so detect that (like Scale Negative does)
+    cx_neg ? (
+      copy_arr(A_EFF, A_SC, sc_n); pos_negative(A_EFF, sc_n, tx_root);
+      ad_anc = pick_anchor_root(A_EFF, sc_n);
+      ad_shape = shape_mask(A_EFF, sc_n, ad_anc); ad_lib = lib_find(ad_shape, ad_pref, ad_sel);
+      ad_root = ad_anc;
+      adapt_act ? ( adapt_find_root(A_EFF); );
+    );
     // reference: Auto = pinned baseline; otherwise the source scale without transforms
     in_mode == 3 ? (
       ref_p = A_BASE; ab_anc = pick_anchor(A_BASE, sc_n);
@@ -1301,6 +1345,7 @@ function rebuild_scale() local(m, i, c, ix) (
       i = 0; loop(sc_n, A_TMP2[i] += tx_root; i += 1;);
       ref_p = A_TMP2; ab_anc = tx_root;
     );
+    copy_arr(NN_BS, ref_p, sc_n);
     ab_shape = shape_mask(ref_p, sc_n, ab_anc); ab_lib = lib_find(ab_shape, ad_pref, ad_sel);
     ab_root = pmod(ab_anc, 12);
     sc_n != last_N ? (
@@ -2690,10 +2735,11 @@ stepper(oc_x + tw_("Out ch", 1) + 8, 6, 84, 0, "", 36, 0, 16, 2, 0);
 
 // ---------------- header ----------------
 scale_title(#sc_title);
+hd_sa = cx_neg ? A_EFF : A_SC;    // Chord Negative: the header shows the reflected scale
 strcpy(#sc_pos, ""); i = 0;
-loop(sc_n, sprintf(#tp, "%d ", A_SC[i]); strcat(#sc_pos, #tp); i += 1;);
+loop(sc_n, sprintf(#tp, "%d ", hd_sa[i]); strcat(#sc_pos, #tp); i += 1;);
 strcpy(#sc_names, ""); i = 0;
-loop(sc_n, nn_name(pmod(A_SC[i], 12), #tn3); strcat(#sc_names, #tn3); strcat(#sc_names, " "); i += 1;);
+loop(sc_n, nn_name(pmod(hd_sa[i], 12), #tn3); strcat(#sc_names, #tn3); strcat(#sc_names, " "); i += 1;);
 // header chord: one group per held key (polyphonic), groups separated by "|"; empty when no key is held
 strcpy(#cn, ""); strcpy(#cp, ""); hv_n = 0; hv_k = 0;
 loop(128,
@@ -2743,7 +2789,7 @@ gfx_set(0.45, 0.47, 0.52, 1); ft(10, 36, "SCALE", 3);
 // Always show the root. Auto, a non-library source or any scale transform: detected library name ("from" = baseline / untransformed scale, only when changed); otherwise the selected scale's name
 sc_n > 0 ? (
   nn_name(ad_root, #hs);
-  (in_mode == 3 || sc_src != 0 || tx_mode != 0 || tx_deg != 0 || tx_inv || tx_mir || tx_neg) ? (
+  (in_mode == 3 || sc_src != 0 || tx_mode != 0 || tx_deg != 0 || tx_inv || tx_mir || tx_neg || cx_neg) ? (
     ad_lib >= 0 ? ( lib_name(ad_lib, #tn4); strcat(#hs, "  "); strcat(#hs, #tn4); ) : strcat(#hs, "  (not in library)");
     (ad_shape != ab_shape || ad_root != ab_root) ? (
       nn_name(ab_root, #hf);
